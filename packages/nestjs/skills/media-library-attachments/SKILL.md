@@ -142,7 +142,7 @@ export const profiles = pgTable('profiles', {
   avatar: attachment('avatar'), // Attachment | null
 });
 
-await db.insert(profiles).values({ id, avatar: attachment }); // an Attachment from createFromFile
+await db.insert(profiles).values({ id, avatar: att }); // att: an Attachment from createFromFile
 ```
 
 ## Common mistakes
