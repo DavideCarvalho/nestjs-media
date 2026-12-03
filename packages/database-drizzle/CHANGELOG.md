@@ -1,5 +1,11 @@
 # @dudousxd/nestjs-media-database-drizzle
 
+## 0.12.0
+
+### Minor Changes
+
+- [#224](https://github.com/DavideCarvalho/nestjs-media/pull/224) [`21d0ce8`](https://github.com/DavideCarvalho/nestjs-media/commit/21d0ce876da3710c57fcd3628aa20836c5ae17d7) Thanks [@DavideCarvalho](https://github.com/DavideCarvalho)! - Add `attachment()` to the `/pg` entry: a PostgreSQL `jsonb` column for an `Attachment` value, the PostgreSQL counterpart of the SQLite column on the package root. It writes the same JSON every adapter writes, and a missing attachment is SQL `NULL`.
+
 ## 0.11.0
 
 ### Minor Changes
