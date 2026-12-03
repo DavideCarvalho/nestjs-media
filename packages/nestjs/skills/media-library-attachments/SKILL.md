@@ -130,6 +130,21 @@ import { Attachment } from '@dudousxd/nestjs-media-core';
 const restored = Attachment.fromJSON(user.avatar);
 ```
 
+On Drizzle, declare the column with the adapter's `attachment()` custom type and the row reads and
+writes an `Attachment` directly. It is `jsonb` from the `/pg` entry and JSON text from the package
+root (SQLite); both hold the same JSON, and a missing attachment is SQL `NULL` on Postgres:
+
+```ts
+import { attachment } from '@dudousxd/nestjs-media-database-drizzle/pg';
+
+export const profiles = pgTable('profiles', {
+  id: uuid('id').primaryKey(),
+  avatar: attachment('avatar'), // Attachment | null
+});
+
+await db.insert(profiles).values({ id, avatar: att }); // att: an Attachment from createFromFile
+```
+
 ## Common mistakes
 
 ### Mistake 1 — calling `media.library` without a `store`
