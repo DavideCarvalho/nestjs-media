@@ -1,5 +1,11 @@
 # @dudousxd/nestjs-media-dashboard
 
+## 0.27.1
+
+### Patch Changes
+
+- [#225](https://github.com/DavideCarvalho/nestjs-media/pull/225) [`7789ecb`](https://github.com/DavideCarvalho/nestjs-media/commit/7789ecbd644279c5f0179d0eb411b0d0c9b07d15) Thanks [@DavideCarvalho](https://github.com/DavideCarvalho)! - Accept `@nestjs/authorization` 1.0: the optional peer range is now `^0.1.3 || ^1.0.0`.
+
 ## 0.27.0
 
 ### Minor Changes
