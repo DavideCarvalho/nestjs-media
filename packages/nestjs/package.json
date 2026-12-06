@@ -52,7 +52,7 @@
     "@dudousxd/nestjs-media-core": "workspace:*",
     "@dudousxd/nestjs-media-disk-s3": "workspace:*",
     "@dudousxd/nestjs-media-testing": "workspace:*",
-    "@nestjs/authorization": "0.1.3",
+    "@nestjs/authorization": "1.0.0",
     "@nestjs/common": "12.3.2",
     "@nestjs/core": "12.3.2",
     "@nestjs/platform-express": "12.3.2",
