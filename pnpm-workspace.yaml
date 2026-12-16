@@ -1,6 +1,7 @@
 packages:
   - "packages/*"
 allowBuilds:
+  protobufjs: false
   '@biomejs/biome': true
   '@nestjs/core': false
   '@prisma/client': true
