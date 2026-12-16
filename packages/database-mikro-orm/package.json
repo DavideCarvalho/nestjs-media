@@ -1,6 +1,6 @@
 {
   "name": "@dudousxd/nestjs-media-database-mikro-orm",
-  "version": "0.10.0",
+  "version": "1.0.0",
   "description": "nestjs-media MikroORM media store",
   "license": "MIT",
   "repository": {
@@ -48,7 +48,7 @@
     "@mikro-orm/core": "^6.0.0 || ^7.0.0"
   },
   "devDependencies": {
-    "@dudousxd/nestjs-media-core": "^0.14.0",
+    "@dudousxd/nestjs-media-core": "^1.0.0",
     "@dudousxd/nestjs-media-testing": "workspace:*",
     "@mikro-orm/core": "^7.2.14",
     "@mikro-orm/mysql": "7.2.14",

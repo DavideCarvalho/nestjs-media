@@ -1,6 +1,6 @@
 {
   "name": "@dudousxd/nestjs-media-telescope",
-  "version": "0.7.1",
+  "version": "1.0.0",
   "description": "Telescope watcher for nestjs-media (consumes nestjs:media:* diagnostics)",
   "license": "MIT",
   "repository": {
@@ -49,7 +49,7 @@
   },
   "devDependencies": {
     "@dudousxd/nestjs-diagnostics": "^0.13.0",
-    "@dudousxd/nestjs-media-core": "^0.14.0",
+    "@dudousxd/nestjs-media-core": "^1.0.0",
     "@dudousxd/nestjs-media-testing": "workspace:*",
     "@dudousxd/nestjs-telescope": "^5.16.1",
     "@nestjs/common": "12.7.1",

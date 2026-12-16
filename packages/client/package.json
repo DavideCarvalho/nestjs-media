@@ -1,6 +1,6 @@
 {
   "name": "@dudousxd/nestjs-media-client",
-  "version": "0.4.0",
+  "version": "1.0.0",
   "description": "Framework-agnostic browser client for nestjs-media (resumable tus upload + url helper)",
   "license": "MIT",
   "repository": {

@@ -1,5 +1,11 @@
 # @dudousxd/nestjs-media-testing
 
+## 1.0.0
+
+### Major Changes
+
+- [#226](https://github.com/DavideCarvalho/nestjs-media/pull/226) [`38b17f6`](https://github.com/DavideCarvalho/nestjs-media/commit/38b17f6b572db474750a839e4c7bbb1970104627) Thanks [@DavideCarvalho](https://github.com/DavideCarvalho)! - Refresh dependencies to their latest versions and promote every package still at 0.x to 1.0.0.
+
 ## 0.11.0
 
 ### Minor Changes

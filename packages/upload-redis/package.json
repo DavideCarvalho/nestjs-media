@@ -1,6 +1,6 @@
 {
   "name": "@dudousxd/nestjs-media-upload-redis",
-  "version": "0.9.0",
+  "version": "1.0.0",
   "description": "nestjs-media Redis UploadSessionStore adapter",
   "license": "MIT",
   "repository": {
@@ -46,7 +46,7 @@
     "@dudousxd/nestjs-media-core": ">=0.11.0 <2.0.0"
   },
   "devDependencies": {
-    "@dudousxd/nestjs-media-core": "^0.14.0",
+    "@dudousxd/nestjs-media-core": "^1.0.0",
     "ioredis": "6.2.0",
     "testcontainers": "12.2.3",
     "tsup": "9.0.0",

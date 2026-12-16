@@ -1,6 +1,6 @@
 {
   "name": "@dudousxd/nestjs-media",
-  "version": "0.13.0",
+  "version": "1.0.0",
   "description": "Filesystem + media-library for NestJS — one package",
   "license": "MIT",
   "repository": {
@@ -49,7 +49,7 @@
   },
   "devDependencies": {
     "@dudousxd/nestjs-media-client": "workspace:*",
-    "@dudousxd/nestjs-media-core": "^0.14.0",
+    "@dudousxd/nestjs-media-core": "^1.0.0",
     "@dudousxd/nestjs-media-disk-s3": "workspace:*",
     "@dudousxd/nestjs-media-testing": "workspace:*",
     "@nestjs/authorization": "1.0.0",
