@@ -103,8 +103,8 @@ importers:
         specifier: 1.9.0
         version: 1.9.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@dudousxd/nestjs-media-core':
-        specifier: ^0.14.0
-        version: 0.14.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(@nestjs/storage@1.0.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
+        specifier: workspace:*
+        version: link:../core
       '@dudousxd/nestjs-media-testing':
         specifier: workspace:*
         version: link:../testing
@@ -235,8 +235,8 @@ importers:
   packages/database-drizzle:
     devDependencies:
       '@dudousxd/nestjs-media-core':
-        specifier: ^0.14.0
-        version: 0.14.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(@nestjs/storage@1.0.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
+        specifier: workspace:*
+        version: link:../core
       '@dudousxd/nestjs-media-testing':
         specifier: workspace:*
         version: link:../testing
@@ -283,8 +283,8 @@ importers:
   packages/database-mikro-orm:
     devDependencies:
       '@dudousxd/nestjs-media-core':
-        specifier: ^0.14.0
-        version: 0.14.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(@nestjs/storage@1.0.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
+        specifier: workspace:*
+        version: link:../core
       '@dudousxd/nestjs-media-testing':
         specifier: workspace:*
         version: link:../testing
@@ -313,8 +313,8 @@ importers:
   packages/database-prisma:
     devDependencies:
       '@dudousxd/nestjs-media-core':
-        specifier: ^0.14.0
-        version: 0.14.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(@nestjs/storage@1.0.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
+        specifier: workspace:*
+        version: link:../core
       '@dudousxd/nestjs-media-testing':
         specifier: workspace:*
         version: link:../testing
@@ -337,8 +337,8 @@ importers:
   packages/database-typeorm:
     devDependencies:
       '@dudousxd/nestjs-media-core':
-        specifier: ^0.14.0
-        version: 0.14.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(@nestjs/storage@1.0.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
+        specifier: workspace:*
+        version: link:../core
       '@dudousxd/nestjs-media-testing':
         specifier: workspace:*
         version: link:../testing
@@ -382,8 +382,8 @@ importers:
   packages/disk-s3:
     devDependencies:
       '@dudousxd/nestjs-media-core':
-        specifier: ^0.14.0
-        version: 0.14.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(@nestjs/storage@1.0.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
+        specifier: workspace:*
+        version: link:../core
       '@dudousxd/nestjs-media-testing':
         specifier: workspace:*
         version: link:../testing
@@ -415,8 +415,8 @@ importers:
   packages/image-sharp:
     devDependencies:
       '@dudousxd/nestjs-media-core':
-        specifier: ^0.14.0
-        version: 0.14.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(@nestjs/storage@1.0.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
+        specifier: workspace:*
+        version: link:../core
       sharp:
         specifier: ^0.35.6
         version: 0.35.6(@types/node@26.6.12)
@@ -433,8 +433,8 @@ importers:
         specifier: workspace:*
         version: link:../client
       '@dudousxd/nestjs-media-core':
-        specifier: ^0.14.0
-        version: 0.14.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(@nestjs/storage@1.0.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
+        specifier: workspace:*
+        version: link:../core
       '@dudousxd/nestjs-media-disk-s3':
         specifier: workspace:*
         version: link:../disk-s3
@@ -515,8 +515,8 @@ importers:
         specifier: ^0.13.0
         version: 0.13.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(reflect-metadata@0.2.2)
       '@dudousxd/nestjs-media-core':
-        specifier: ^0.14.0
-        version: 0.14.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(@nestjs/storage@1.0.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
+        specifier: workspace:*
+        version: link:../core
       '@dudousxd/nestjs-media-testing':
         specifier: workspace:*
         version: link:../testing
@@ -548,8 +548,8 @@ importers:
   packages/testing:
     devDependencies:
       '@dudousxd/nestjs-media-core':
-        specifier: ^0.14.0
-        version: 0.14.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(@nestjs/storage@1.0.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
+        specifier: workspace:*
+        version: link:../core
       '@nestjs/common':
         specifier: 12.7.1
         version: 12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -578,8 +578,8 @@ importers:
   packages/upload-redis:
     devDependencies:
       '@dudousxd/nestjs-media-core':
-        specifier: ^0.14.0
-        version: 0.14.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(@nestjs/storage@1.0.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
+        specifier: workspace:*
+        version: link:../core
       ioredis:
         specifier: 6.2.0
         version: 6.2.0
@@ -839,12 +839,6 @@ packages:
         optional: true
       reflect-metadata:
         optional: true
-
-  '@dudousxd/nestjs-media-core@0.14.0':
-    resolution: {integrity: sha512-fiZuneMKo6jqluLOH7L7Eu4WfjF7MZiZ7+5sx2VdwHLf8gABcUPK7JJhteFTKiqiRyPcukx3Co7W813IrO0aug==}
-    engines: {node: '>=24'}
-    peerDependencies:
-      '@nestjs/storage': '>=0.0.5 <0.1.0'
 
   '@dudousxd/nestjs-telescope@5.16.1':
     resolution: {integrity: sha512-Hbh25b9cksr/Jkq2nXdJg9rCeyt11vg3tXUuGkdq0J7q687PcFhoEkQudkX5MQgrTzxr6SeoumU3C6ZnKKZHug==}
@@ -5441,16 +5435,6 @@ snapshots:
       '@nestjs/common': 12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/core': 12.7.1(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.7.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       reflect-metadata: 0.2.2
-
-  '@dudousxd/nestjs-media-core@0.14.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(@nestjs/storage@1.0.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)':
-    dependencies:
-      '@dudousxd/nestjs-diagnostics': 0.13.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(reflect-metadata@0.2.2)
-      '@nestjs/storage': 1.0.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(reflect-metadata@0.2.2)
-    transitivePeerDependencies:
-      - '@nestjs/common'
-      - '@nestjs/core'
-      - bullmq
-      - reflect-metadata
 
   '@dudousxd/nestjs-telescope@5.16.1(@nestjs/authorization@1.0.0(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/common@12.7.1(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(ioredis@6.2.0)(reflect-metadata@0.2.2)(rxjs@7.8.2)':
     dependencies:

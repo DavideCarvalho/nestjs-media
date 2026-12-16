@@ -46,7 +46,7 @@
     "@dudousxd/nestjs-media-core": ">=0.11.0 <2.0.0"
   },
   "devDependencies": {
-    "@dudousxd/nestjs-media-core": "^1.0.0",
+    "@dudousxd/nestjs-media-core": "workspace:*",
     "@dudousxd/nestjs-media-testing": "workspace:*",
     "@prisma/client": "7.10.1",
     "@testcontainers/postgresql": "12.2.3",
