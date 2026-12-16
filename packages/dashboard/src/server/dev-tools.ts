@@ -11,9 +11,9 @@ import {
 } from '@nestjs/common';
 import { CONSOLE_AUTHORIZE_DECIDE, type ConsoleDecide } from './console-authorize.js';
 import {
+  grantedApps,
   MEDIA_DASHBOARD_FEDERATION,
   type MediaConsoleFederation,
-  grantedApps,
 } from './federation.js';
 import { MediaConsoleService } from './media-console.service.js';
 import { MEDIA_DASHBOARD_ACTIONS, MEDIA_DASHBOARD_DEV_TOOLS } from './tokens.js';

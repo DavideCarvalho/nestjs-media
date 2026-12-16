@@ -1,4 +1,13 @@
 import { describe, expect, it } from 'vitest';
+import type {
+  CreateUploadInput,
+  FolderListing,
+  MediaDiagnosticEvent,
+  MultipartPart,
+  UploadSession,
+  UploadSessionListFilter,
+  UploadSessionStore,
+} from './index';
 // Compile/import check for the facade re-exports added to `index.ts` so
 // consumers don't need to also depend on `@dudousxd/nestjs-media-core`
 // directly for these commonly-needed types/values. If any of these are
@@ -10,21 +19,12 @@ import {
   InvalidPartNumberError,
   MediaNotFoundError,
   MimeNotAllowedError,
+  mediaDiagnosticKey,
+  publishMedia,
   ResumableUploadManager,
   UnsupportedOperationError,
   UploadOffsetConflictError,
   UploadSessionNotFoundError,
-  mediaDiagnosticKey,
-  publishMedia,
-} from './index';
-import type {
-  CreateUploadInput,
-  FolderListing,
-  MediaDiagnosticEvent,
-  MultipartPart,
-  UploadSession,
-  UploadSessionListFilter,
-  UploadSessionStore,
 } from './index';
 
 describe('facade re-exports from index.ts', () => {

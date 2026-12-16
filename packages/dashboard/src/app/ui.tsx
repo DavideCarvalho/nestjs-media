@@ -26,8 +26,8 @@ import {
  *
  *  `Button` and `Alert` are re-exported here so a view has one import path for the whole kit. */
 
-export { Button, Alert };
 export type { ButtonProps } from './ui/button.js';
+export { Alert, Button };
 
 export type Tone = 'ok' | 'live' | 'warn' | 'error' | 'info' | 'idle';
 

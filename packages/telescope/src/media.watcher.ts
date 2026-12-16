@@ -1,6 +1,6 @@
 import { subscribe, unsubscribe } from 'node:diagnostics_channel';
-import { channelName, claimDiagnostics } from '@dudousxd/nestjs-diagnostics';
 import type { DiagnosticEvent } from '@dudousxd/nestjs-diagnostics';
+import { channelName, claimDiagnostics } from '@dudousxd/nestjs-diagnostics';
 import { MEDIA_DIAGNOSTIC_EVENTS, type MediaDiagnosticEvent } from '@dudousxd/nestjs-media-core';
 import type { Watcher, WatcherContext } from '@dudousxd/nestjs-telescope';
 

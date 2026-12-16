@@ -1,8 +1,8 @@
 export {
+  mediaUrl,
   type UploadMediaOptions,
   type UploadMediaResult,
-  mediaUrl,
   uploadMedia,
 } from '@dudousxd/nestjs-media-client';
-export * from './use-media-upload';
 export * from './media-uploader';
+export * from './use-media-upload';

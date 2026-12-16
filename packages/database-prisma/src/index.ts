@@ -1,2 +1,2 @@
-export * from './prisma-media-store';
 export * from './attachment';
+export * from './prisma-media-store';

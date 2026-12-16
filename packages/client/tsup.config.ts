@@ -11,7 +11,6 @@ export default defineConfig([
   {
     entry: ['src/index.ts'],
     format: ['esm'],
-    dts: true,
     clean: false,
     splitting: false,
     sourcemap: true,
@@ -20,7 +19,6 @@ export default defineConfig([
   {
     entry: ['src/index.ts'],
     format: ['cjs'],
-    dts: true,
     clean: false,
     splitting: false,
     sourcemap: true,

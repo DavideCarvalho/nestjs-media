@@ -2,7 +2,7 @@ import { runMediaStoreConformance } from '@dudousxd/nestjs-media-testing';
 import { MikroORM } from '@mikro-orm/sqlite';
 import { afterEach, describe, expect, it } from 'vitest';
 import { MediaEntity } from './media.entity';
-import { MikroOrmMediaStore, ensureMediaSchema } from './mikro-orm-media-store';
+import { ensureMediaSchema, MikroOrmMediaStore } from './mikro-orm-media-store';
 
 const orms: MikroORM[] = [];
 

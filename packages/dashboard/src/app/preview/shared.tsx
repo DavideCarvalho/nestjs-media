@@ -11,7 +11,10 @@ import type { PreviewItem } from './types.js';
 export function FallbackCard({
   item,
   message,
-}: { item: PreviewItem; message: string }): JSX.Element {
+}: {
+  item: PreviewItem;
+  message: string;
+}): JSX.Element {
   return (
     <div className="grid h-full min-h-[320px] place-items-center gap-4 px-6 text-center">
       <div className="flex flex-col items-center gap-4">
@@ -22,7 +25,6 @@ export function FallbackCard({
         <Button
           tone="accent"
           size="sm"
-          // biome-ignore lint/a11y/useAnchorContent: Base UI's `render` prop clones this element with the Button's children; the link is not empty at runtime
           render={<a href={item.url} target="_blank" rel="noopener noreferrer" />}
         >
           Open original ↗

@@ -3,8 +3,8 @@ import { Gunzip, inflateSync } from 'fflate';
 import { type JSX, useState } from 'react';
 import { mediaConsoleClient } from '../../client/media-console-client.js';
 import { DataTable } from '../DataTable.js';
-import { Alert, Button, Notice, formatBytes } from '../ui.js';
 import { Input } from '../ui/input.js';
+import { Alert, Button, formatBytes, Notice } from '../ui.js';
 import { FallbackCard, readErrorMessage } from './shared.js';
 import type { PreviewItem } from './types.js';
 

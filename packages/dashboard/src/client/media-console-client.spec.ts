@@ -32,7 +32,7 @@ describe('mediaConsoleClient.objectRange', () => {
     expect(Array.from(bytes)).toEqual([1, 2, 3, 4]);
     expect(calls[0]?.url).toContain('/disks/primary/object/raw?key=db%2Fapp.sqlite');
     // Inclusive end, verbatim — 4096..8191 is 4096 bytes, and the server reads it the same way.
-    expect((calls[0]?.init?.headers as Record<string, string>).Range).toBe('bytes=4096-8191');
+    expect(calls[0]?.init?.headers).toEqual(expect.objectContaining({ Range: 'bytes=4096-8191' }));
     expect(calls[0]?.init?.credentials).toBe('same-origin');
   });
 

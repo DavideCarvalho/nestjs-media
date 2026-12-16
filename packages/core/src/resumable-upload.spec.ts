@@ -7,12 +7,12 @@ import {
   UploadOffsetConflictError,
   UploadSessionNotFoundError,
 } from './errors';
-import { ResumableUploadManager } from './resumable-upload';
 import type {
   UploadSession,
   UploadSessionListFilter,
   UploadSessionStore,
 } from './resumable-upload';
+import { ResumableUploadManager } from './resumable-upload';
 import type { MultipartPart, MultipartUploadDriver } from './types';
 
 let disk: InMemoryDisk;

@@ -3,16 +3,16 @@ import { NotImplementedException } from '@nestjs/common';
 import { InMemoryDisk, StorageModule } from '@nestjs/storage';
 import { Test } from '@nestjs/testing';
 import { describe, expect, it } from 'vitest';
-import { MediaDirectUploadController } from './media-direct-upload.controller';
-import { MediaUploadController } from './media-upload.controller';
 import { MediaModule } from './media.module';
 import { MediaService } from './media.service';
+import { MediaDirectUploadController } from './media-direct-upload.controller';
+import { MediaUploadController } from './media-upload.controller';
 import {
   MEDIA_LIBRARY,
   MEDIA_MULTIPART,
   MEDIA_STORE,
-  MEDIA_UPLOADS,
   MEDIA_UPLOAD_SESSIONS,
+  MEDIA_UPLOADS,
 } from './tokens';
 
 describe('MediaModule', () => {

@@ -17,7 +17,7 @@
  * the console stays ignorant of every domain plugged into it.
  */
 
-import type { ObjectInsight, ObjectInsightsResponse } from '../client/types.js';
+import type { ObjectInsight } from '../client/types.js';
 
 export type {
   ObjectInsight,

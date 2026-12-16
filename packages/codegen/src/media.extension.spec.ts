@@ -1,7 +1,7 @@
 import type { ExtensionContext } from '@dudousxd/nestjs-codegen/extension';
 import { describe, expect, it } from 'vitest';
-import { renderMediaClient } from './media-client-template';
 import { mediaCodegenExtension } from './media.extension';
+import { renderMediaClient } from './media-client-template';
 
 const ctx = {} as ExtensionContext;
 

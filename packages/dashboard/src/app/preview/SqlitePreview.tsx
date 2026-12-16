@@ -4,8 +4,8 @@ import { DataTable } from '../DataTable.js';
 // Type-only: erased at compile time, so the SQLite engine stays out of this chunk. The implementation
 // arrives through a dynamic import, and only once a database has proven to be one.
 import type { SqliteQueryResult, SqliteSession, SqliteTable } from '../sqlite/index.js';
-import { Alert, Button, Notice, formatBytes } from '../ui.js';
 import { Textarea } from '../ui/textarea.js';
+import { Alert, Button, formatBytes, Notice } from '../ui.js';
 import { FallbackCard, readErrorMessage } from './shared.js';
 import type { PreviewItem } from './types.js';
 

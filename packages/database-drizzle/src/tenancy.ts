@@ -1,5 +1,5 @@
 import { MediaTenancyUnavailableError, type MediaTenantMatch } from '@dudousxd/nestjs-media-core';
-import { type Column, type SQL, eq, isNull, or, sql } from 'drizzle-orm';
+import { type Column, eq, isNull, or, type SQL, sql } from 'drizzle-orm';
 
 /** The matching rule as a `WHERE` condition on a `tenant_id` column. */
 export function tenantCondition(column: Column, match: MediaTenantMatch): SQL | undefined {

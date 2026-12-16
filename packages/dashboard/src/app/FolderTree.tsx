@@ -92,6 +92,7 @@ function TreeRow({
     | undefined;
 }): JSX.Element {
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: drag-and-drop target only; the row's controls are the buttons inside
     <div
       onDragOver={dropProps?.onDragOver}
       onDragLeave={dropProps?.onDragLeave}

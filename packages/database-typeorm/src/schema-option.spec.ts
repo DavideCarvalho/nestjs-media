@@ -1,7 +1,7 @@
 import { DataSource } from 'typeorm';
 import { describe, expect, it } from 'vitest';
 import { MediaEntity, mediaEntity } from './media.entity';
-import { TypeOrmMediaStore, ensureMediaSchema } from './typeorm-media-store';
+import { ensureMediaSchema, TypeOrmMediaStore } from './typeorm-media-store';
 
 describe('the `schema` option', () => {
   it('builds one qualified entity per schema, and leaves MediaEntity unqualified', () => {

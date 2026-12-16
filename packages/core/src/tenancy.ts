@@ -5,15 +5,15 @@
 // or labels.
 import { keySegment } from './keys';
 import {
+  canSeeRow as readerCanSeeRow,
+  readTenancy as readerReadTenancy,
+  rowTenantId as readerRowTenantId,
+  tenantLabels as readerTenantLabels,
   type Tenancy,
   type TenancyOption,
   type TenantFilter,
   type TenantLevel,
   type TenantRef,
-  canSeeRow as readerCanSeeRow,
-  readTenancy as readerReadTenancy,
-  rowTenantId as readerRowTenantId,
-  tenantLabels as readerTenantLabels,
 } from './tenancy-reader';
 
 /** One level of a tenant hierarchy (a clinic, a unit inside it), as the context reports it. */
@@ -46,9 +46,7 @@ export type MediaTenantFilter = TenantFilter;
  *     files stay where they are.
  */
 export type MediaTenancyOption =
-  | 'inherit'
-  | false
-  | (Exclude<TenancyOption, 'inherit' | false> & { pathPrefix?: boolean });
+  'inherit' | false | (Exclude<TenancyOption, 'inherit' | false> & { pathPrefix?: boolean });
 
 export type MediaTenancy =
   | { enabled: false }

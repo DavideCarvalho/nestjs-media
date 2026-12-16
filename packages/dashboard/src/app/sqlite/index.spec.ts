@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { openSqlite } from './index.js';
-import { type SqliteRequest, type SqliteResponse, isSqliteRequest } from './protocol.js';
+import { isSqliteRequest, type SqliteRequest, type SqliteResponse } from './protocol.js';
 
 /**
  * The main-thread half of a session: request correlation, error propagation, teardown. The engine

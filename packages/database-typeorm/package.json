@@ -49,29 +49,29 @@
   ],
   "scripts": {
     "prepack": "node ../../scripts/check-package-exports.mjs",
-    "build": "tsup",
+    "build": "tsup && node ../../scripts/emit-types.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.spec.json --noEmit"
   },
   "peerDependencies": {
-    "@dudousxd/nestjs-media-core": ">=0.11.0 <1.0.0",
-    "typeorm": "^0.3.0",
-    "@nestjs/typeorm": "^11.0.0 || ^12.0.0"
+    "@dudousxd/nestjs-media-core": ">=0.11.0 <2.0.0",
+    "@nestjs/typeorm": "^11.0.0 || ^12.0.0",
+    "typeorm": "^0.3.0 || ^1.0.0"
   },
   "devDependencies": {
-    "@dudousxd/nestjs-media-core": "workspace:*",
+    "@dudousxd/nestjs-media-core": "^0.14.0",
     "@dudousxd/nestjs-media-testing": "workspace:*",
-    "better-sqlite3": "12.11.1",
-    "mysql2": "3.11.5",
+    "@nestjs/common": "12.7.1",
+    "@nestjs/core": "12.7.1",
+    "@nestjs/typeorm": "^12.0.3",
+    "better-sqlite3": "13.2.0",
+    "mysql2": "3.27.0",
     "pg": "8.23.1",
-    "testcontainers": "10.18.0",
-    "tsup": "8.5.1",
-    "typeorm": "0.3.31",
-    "typescript": "5.9.3",
-    "@nestjs/typeorm": "12.0.3",
-    "@nestjs/common": "12.3.2",
-    "@nestjs/core": "12.3.2",
     "reflect-metadata": "0.2.2",
-    "rxjs": "7.8.2"
+    "rxjs": "7.8.2",
+    "testcontainers": "12.2.3",
+    "tsup": "9.0.0",
+    "typeorm": "^1.1.4",
+    "typescript": "7.0.2"
   },
   "peerDependenciesMeta": {
     "@nestjs/typeorm": {

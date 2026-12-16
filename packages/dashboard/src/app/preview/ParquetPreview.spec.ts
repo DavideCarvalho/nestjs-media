@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
 import {
-  type RangeFetch,
   codecsInUse,
   createRangeAsyncBuffer,
   describeSchema,
   describeType,
   formatCell,
+  type RangeFetch,
   readParquetPreview,
 } from './ParquetPreview.js';
 
@@ -153,7 +153,7 @@ function dataPage(payload: Uint8Array, numValues: number): Uint8Array {
 function plainInt64Page(values: bigint[]): Uint8Array {
   const payload = new Uint8Array(values.length * 8);
   const view = new DataView(payload.buffer);
-  values.forEach((value, index) => view.setBigInt64(index * 8, value, true));
+  for (const [index, value] of values.entries()) view.setBigInt64(index * 8, value, true);
   return dataPage(payload, values.length);
 }
 
@@ -209,18 +209,9 @@ function buildParquetFixture({ codec = 0 }: { codec?: number } = {}): Uint8Array
   const metadata = new ThriftStruct()
     .i32(1, 2) // version
     .listOfStructs(2, [
-      new ThriftStruct()
-        .binary(4, 'root')
-        .i32(5, 2), // root group, 2 children
-      new ThriftStruct()
-        .i32(1, 2)
-        .i32(3, 0)
-        .binary(4, 'id'), // INT64, REQUIRED
-      new ThriftStruct()
-        .i32(1, 6)
-        .i32(3, 0)
-        .binary(4, 'name')
-        .i32(6, 0), // BYTE_ARRAY, REQUIRED, UTF8
+      new ThriftStruct().binary(4, 'root').i32(5, 2), // root group, 2 children
+      new ThriftStruct().i32(1, 2).i32(3, 0).binary(4, 'id'), // INT64, REQUIRED
+      new ThriftStruct().i32(1, 6).i32(3, 0).binary(4, 'name').i32(6, 0), // BYTE_ARRAY, REQUIRED, UTF8
     ])
     .i64(3, 3n) // num_rows
     .listOfStructs(4, [rowGroup])

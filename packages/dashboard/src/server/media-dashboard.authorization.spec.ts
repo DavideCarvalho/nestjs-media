@@ -12,8 +12,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { CAN_ANYONE_METADATA } from './controller-decorators.js';
 import { MediaConsoleActionsController } from './media-console-actions.controller.js';
 import { MediaConsoleReadController } from './media-console-read.controller.js';
-import { MediaDashboardUiController } from './media-dashboard-ui.controller.js';
 import { MediaDashboardModule } from './media-dashboard.module.js';
+import { MediaDashboardUiController } from './media-dashboard-ui.controller.js';
 
 const STORE = Symbol.for('nestjs-media:store');
 const UPLOADS = Symbol.for('nestjs-media:upload-sessions');

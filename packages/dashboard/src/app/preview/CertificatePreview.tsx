@@ -8,8 +8,8 @@ import * as x509 from '@peculiar/x509';
 import { useQuery } from '@tanstack/react-query';
 import { type JSX, useState } from 'react';
 import { mediaConsoleClient } from '../../client/media-console-client.js';
-import { Alert, Button, Notice, formatBytes } from '../ui.js';
-import { FallbackCard, SAMPLE_TEXT_BYTES, readErrorMessage } from './shared.js';
+import { Alert, Button, formatBytes, Notice } from '../ui.js';
+import { FallbackCard, readErrorMessage, SAMPLE_TEXT_BYTES } from './shared.js';
 import type { PreviewItem } from './types.js';
 
 /**
@@ -365,7 +365,11 @@ function CertificateCard({
   position,
   label,
   facts,
-}: { position: number; label: string; facts: CertificateFacts }): JSX.Element {
+}: {
+  position: number;
+  label: string;
+  facts: CertificateFacts;
+}): JSX.Element {
   const [showFullNames, setShowFullNames] = useState(false);
 
   return (

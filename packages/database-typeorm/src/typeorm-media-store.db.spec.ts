@@ -6,7 +6,7 @@ import { GenericContainer, type StartedTestContainer, Wait } from 'testcontainer
 import { DataSource } from 'typeorm';
 import { afterAll, beforeAll } from 'vitest';
 import { MediaEntity } from './media.entity';
-import { TypeOrmMediaStore, ensureMediaSchema } from './typeorm-media-store';
+import { ensureMediaSchema, TypeOrmMediaStore } from './typeorm-media-store';
 
 let container: StartedTestContainer;
 let dataSource: DataSource;

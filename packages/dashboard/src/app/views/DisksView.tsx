@@ -15,12 +15,12 @@ import { Lightbox, type PreviewItem } from '../Lightbox.js';
 import {
   Alert,
   Button,
+  formatBytes,
+  formatDate,
   Modal,
   Notice,
   Panel,
   ToastStack,
-  formatBytes,
-  formatDate,
   useToasts,
 } from '../ui.js';
 import type { Route } from '../useHashRoute.js';
@@ -43,8 +43,7 @@ interface Breadcrumb {
 /** A file or a folder targeted by a copy/move/rename. A file is addressed by its full key; a folder
  *  by its prefix (which carries a trailing slash from S3 listing). */
 type MoveTarget =
-  | { type: 'file'; key: string; name: string }
-  | { type: 'folder'; prefix: string; name: string };
+  { type: 'file'; key: string; name: string } | { type: 'folder'; prefix: string; name: string };
 
 /** Which action dialog (if any) is open over the disk browser. */
 type Dialog =
@@ -137,14 +136,18 @@ function UploadDialog({
   onClose: () => void;
   onUploaded: () => Promise<void>;
 }): JSX.Element {
-  const [files, setFiles] = useState<File[]>([]);
+  const [files, setFiles] = useState<Array<{ id: number; file: File }>>([]);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const nextFileId = useRef(0);
 
   function addFiles(incoming: FileList | File[]): void {
-    setFiles((current) => [...current, ...Array.from(incoming)]);
+    setFiles((current) => [
+      ...current,
+      ...Array.from(incoming, (file) => ({ id: nextFileId.current++, file })),
+    ]);
   }
 
   async function upload(): Promise<void> {
@@ -152,10 +155,8 @@ function UploadDialog({
     setProgress({ done: 0, total: files.length });
     setError(null);
     try {
-      for (let index = 0; index < files.length; index++) {
-        const file = files[index];
-        if (!file) continue;
-        await mediaConsoleClient.uploadObject(disk, keyIn(prefix, file.name), file);
+      for (const [index, entry] of files.entries()) {
+        await mediaConsoleClient.uploadObject(disk, keyIn(prefix, entry.file.name), entry.file);
         setProgress({ done: index + 1, total: files.length });
       }
       await onUploaded();
@@ -182,8 +183,18 @@ function UploadDialog({
         </>
       }
     >
-      {/* biome-ignore lint/a11y/useKeyWithClickEvents: click opens the native file picker; keyboard users reach it via the same hidden input's label semantics */}
-      <div
+      <input
+        ref={inputRef}
+        type="file"
+        multiple
+        className="hidden"
+        onChange={(event) => {
+          if (event.target.files) addFiles(event.target.files);
+          event.target.value = '';
+        }}
+      />
+      <button
+        type="button"
         onClick={() => inputRef.current?.click()}
         onDragOver={(event) => {
           event.preventDefault();
@@ -195,29 +206,19 @@ function UploadDialog({
           setDragOver(false);
           addFiles(event.dataTransfer.files);
         }}
-        className={`mono cursor-pointer rounded-md border border-dashed px-3 py-6 text-center text-xs transition-colors ${
+        className={`mono w-full cursor-pointer rounded-md border border-dashed px-3 py-6 text-center text-xs transition-colors ${
           dragOver
             ? 'border-primary/50 bg-primary/5 text-brand'
             : 'border-border text-dim hover:text-fg-2'
         }`}
       >
         Drop files here, or click to choose
-        <input
-          ref={inputRef}
-          type="file"
-          multiple
-          className="hidden"
-          onChange={(event) => {
-            if (event.target.files) addFiles(event.target.files);
-            event.target.value = '';
-          }}
-        />
-      </div>
+      </button>
       {files.length > 0 && (
         <ul className="mt-3 max-h-48 space-y-1 overflow-auto">
-          {files.map((file, index) => (
+          {files.map(({ id, file }) => (
             <li
-              key={`${file.name}-${index}`}
+              key={id}
               className="mono flex items-center justify-between gap-2 rounded border border-border px-2 py-1 text-[11px]"
             >
               <span className="truncate text-fg-2">{file.name}</span>
@@ -227,7 +228,9 @@ function UploadDialog({
                   <button
                     type="button"
                     aria-label={`Remove ${file.name}`}
-                    onClick={() => setFiles((current) => current.filter((_, i) => i !== index))}
+                    onClick={() =>
+                      setFiles((current) => current.filter((entry) => entry.id !== id))
+                    }
                     className="text-faint hover:text-bad"
                   >
                     ✕
@@ -774,6 +777,7 @@ export function DisksView({ route, actions }: { route: Route; actions: boolean }
           )}
 
           {selectedDisk && listSupported && (
+            // biome-ignore lint/a11y/noStaticElementInteractions: drag-and-drop target only; upload actions live in the toolbar
             <div
               onDragOver={
                 actions
@@ -987,7 +991,6 @@ export function DisksView({ route, actions }: { route: Route; actions: boolean }
                                 // browser has to own the navigation for the save dialog and the
                                 // progress bar to be its own.
                                 render={
-                                  // biome-ignore lint/a11y/useAnchorContent: Base UI's `render` prop clones this element with the Button's children; the link is not empty at runtime
                                   <a
                                     href={mediaConsoleClient.objectDownloadUrl(
                                       selectedDisk,

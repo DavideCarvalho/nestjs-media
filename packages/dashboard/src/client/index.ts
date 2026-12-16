@@ -1,11 +1,11 @@
-export * from './types.js';
 export {
   APP_HEADER,
   APP_PARAM,
   apiBase,
   ConsoleAccessError,
+  type MediaConsoleClient,
   mediaConsoleClient,
   onConsoleAccessDenied,
   selectedApp,
-  type MediaConsoleClient,
 } from './media-console-client.js';
+export * from './types.js';

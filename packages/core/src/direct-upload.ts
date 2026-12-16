@@ -124,11 +124,7 @@ export class DirectUploadManager {
     return { key: input.key, disk: diskName };
   }
 
-  async abortUpload(input: {
-    disk?: string;
-    key: string;
-    uploadId: string;
-  }): Promise<void> {
+  async abortUpload(input: { disk?: string; key: string; uploadId: string }): Promise<void> {
     const diskName = input.disk ?? this.storage.defaultDisk;
     const driver = requireMultipart(this.multipart, diskName, 'direct upload');
 

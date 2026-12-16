@@ -16,11 +16,11 @@ import type { MediaConversion, MediaRecord } from './media-record';
 import type { MediaStore } from './media-store';
 import { deleteKeys, fileUrl } from './storage-helpers';
 import {
+  canSeeRow,
   type MediaTenancy,
   type MediaTenancyOption,
-  type ReadTenancyOverrides,
-  canSeeRow,
   matchesTenant,
+  type ReadTenancyOverrides,
   readTenancy,
   rowTenantId,
   tenantMatch,

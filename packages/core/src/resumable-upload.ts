@@ -11,11 +11,11 @@ import {
 import { assertMediaKey } from './keys';
 import { type MultipartDrivers, multipartFor } from './multipart';
 import {
+  canSeeRow,
   type MediaTenancy,
   type MediaTenancyOption,
   type MediaTenantMatch,
   type ReadTenancyOverrides,
-  canSeeRow,
   readTenancy,
   rowTenantId,
 } from './tenancy';

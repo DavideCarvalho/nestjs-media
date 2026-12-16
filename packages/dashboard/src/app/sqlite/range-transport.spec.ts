@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { type SyncXhr, createSyncRangeTransport, rangeHeaderValue } from './range-transport.js';
+import { createSyncRangeTransport, rangeHeaderValue, type SyncXhr } from './range-transport.js';
 
 interface StubOptions {
   status: number;

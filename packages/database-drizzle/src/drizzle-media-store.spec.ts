@@ -2,7 +2,7 @@ import { runMediaStoreConformance } from '@dudousxd/nestjs-media-testing';
 import Database from 'better-sqlite3';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
 import { describe, expect, it } from 'vitest';
-import { DrizzleMediaStore, createMediaTable } from './drizzle-media-store';
+import { createMediaTable, DrizzleMediaStore } from './drizzle-media-store';
 
 runMediaStoreConformance('DrizzleMediaStore (sqlite)', () => {
   const db = drizzle(new Database(':memory:'));

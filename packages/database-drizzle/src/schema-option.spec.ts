@@ -2,7 +2,7 @@ import Database from 'better-sqlite3';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
 import { getTableConfig } from 'drizzle-orm/pg-core';
 import { describe, expect, it } from 'vitest';
-import { DrizzleMediaStore, createMediaTable } from './drizzle-media-store';
+import { createMediaTable, DrizzleMediaStore } from './drizzle-media-store';
 import { drizzleMediaStore, drizzlePgMediaStore, drizzlePgUploadSessions } from './nest';
 import {
   type DrizzlePgDatabase,

@@ -1,9 +1,9 @@
-import { type OpenDatabase, loadEngine } from './engine.js';
+import { loadEngine, type OpenDatabase } from './engine.js';
 import {
+  isSqliteRequest,
   type SqliteOkResponse,
   type SqliteRequest,
   type SqliteResponse,
-  isSqliteRequest,
 } from './protocol.js';
 import { createSyncRangeTransport } from './range-transport.js';
 

@@ -1,12 +1,12 @@
 import { subscribe, unsubscribe } from 'node:diagnostics_channel';
-import { channelName } from '@dudousxd/nestjs-diagnostics';
 import type { DiagnosticEvent } from '@dudousxd/nestjs-diagnostics';
+import { channelName } from '@dudousxd/nestjs-diagnostics';
 import {
   InMemoryMediaStore,
   InMemoryUploadSessionStore,
   storageOf,
 } from '@dudousxd/nestjs-media-testing';
-import { InMemoryDisk, type Storage } from '@nestjs/storage';
+import { InMemoryDisk } from '@nestjs/storage';
 import { afterEach, describe, expect, it } from 'vitest';
 import { AttachmentManager } from './attachment';
 import {

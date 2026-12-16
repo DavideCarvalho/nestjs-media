@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { type JSX, useEffect, useMemo, useState } from 'react';
 import { ErrorBoundary } from '../aviary-kit/blocks/error-boundary';
-import { readShellConfig } from '../aviary-kit/shell-config';
 import { AppShell, type NavSection } from '../aviary-kit/shell/app-shell';
+import { readShellConfig } from '../aviary-kit/shell-config';
 import { NuqsHashAdapter } from '../aviary-kit/url-state/nuqs-hash-adapter';
 import {
   ConsoleAccessError,
