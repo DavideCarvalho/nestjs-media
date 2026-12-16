@@ -1,6 +1,6 @@
 {
   "name": "@dudousxd/nestjs-media-testing",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "nestjs-media testing utilities — in-memory stores and conformance suites",
   "license": "MIT",
   "repository": {
