@@ -1,16 +1,16 @@
+import type { InjectionToken } from '@nestjs/common';
 import {
   type DynamicModule,
   Module,
   type OptionalFactoryDependency,
   type Provider,
 } from '@nestjs/common';
-import type { InjectionToken } from '@nestjs/common';
 import { RouterModule } from '@nestjs/core';
 import type { ConsoleAuthorize } from './console-authorize.js';
 import type { ConsoleSignOutOption, ConsoleViewerResolver } from './console-shell.js';
 import { MediaConsoleRegistration } from './console-switcher.js';
 import { consoleController } from './controller-decorators.js';
-import { type MediaConsoleFederation, assertValidFederation } from './federation.js';
+import { assertValidFederation, type MediaConsoleFederation } from './federation.js';
 import { MediaConsoleApiModule } from './media-console-api.module.js';
 import { MediaDashboardUiController } from './media-dashboard-ui.controller.js';
 import type { ObjectInsightProvider } from './object-insights.js';
@@ -213,6 +213,14 @@ function normalize(path: string): string {
   return `/${path.replace(/^\/+|\/+$/g, '')}`;
 }
 
+/** Resolve `forRootAsync`'s optional insights factory with the injected deps. */
+function buildObjectInsights(
+  factory: MediaDashboardAsyncOptions['useObjectInsights'],
+  deps: any[],
+): Promise<ObjectInsightProvider[]> | ObjectInsightProvider[] {
+  return factory === undefined ? [] : factory(...deps);
+}
+
 /**
  * Mounts the /media console: the bundled React SPA at `basePath` and its JSON API at `apiBasePath`
  * (default `<basePath>/api`). Import via `MediaDashboardModule.forRoot(...)` (or `forRootAsync` when
@@ -235,8 +243,7 @@ export class MediaDashboardModule {
     return MediaDashboardModule.build('MediaDashboardModule.forRootAsync()', options, {
       provide: MEDIA_CONSOLE_OBJECT_INSIGHTS,
       inject: options.inject ?? [],
-      useFactory: async (...deps: any[]) =>
-        options.useObjectInsights === undefined ? [] : await options.useObjectInsights(...deps),
+      useFactory: async (...deps: any[]) => buildObjectInsights(options.useObjectInsights, deps),
     });
   }
 

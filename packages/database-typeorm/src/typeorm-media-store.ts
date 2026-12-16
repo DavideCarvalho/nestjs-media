@@ -245,7 +245,6 @@ export class TypeOrmMediaStore implements MediaStore {
       const [sql, parameters] = driver.escapeQueryWithParameters(
         `UPDATE ${table} SET ${driver.escape(TENANT_COLUMN)} = :tenantId WHERE ${driver.escape('id')} = :id`,
         { tenantId: persisted.tenantId, id: record.id },
-        {},
       );
       await manager.query(sql, parameters);
     });

@@ -1,7 +1,9 @@
 import {
   AttachmentManager,
+  canSeeRow,
   DirectUploadManager,
   type ImageProcessor,
+  keySegment,
   type MediaCollectionConfig,
   MediaLibrary,
   type MediaRecord,
@@ -10,12 +12,10 @@ import {
   type MediaTenantMatch,
   type MultipartDrivers,
   ResumableUploadManager,
-  TusUploadHandler,
-  type UploadSessionStore,
-  canSeeRow,
-  keySegment,
   readTenancy,
+  TusUploadHandler,
   tenantMatch,
+  type UploadSessionStore,
 } from '@dudousxd/nestjs-media-core';
 import {
   type DynamicModule,
@@ -29,10 +29,10 @@ import {
 } from '@nestjs/common';
 import { Storage } from '@nestjs/storage';
 import { assertRoutesProtected, decoratedController } from './controller-decorators';
+import { MediaService } from './media.service';
 import { MediaDirectUploadController } from './media-direct-upload.controller';
 import { MediaMultipartUploadController } from './media-multipart-upload.controller';
 import { MediaUploadController } from './media-upload.controller';
-import { MediaService } from './media.service';
 import {
   MEDIA_ATTACHMENTS,
   MEDIA_DIRECT,
@@ -42,8 +42,8 @@ import {
   MEDIA_STORE,
   MEDIA_TENANCY,
   MEDIA_TUS,
-  MEDIA_UPLOADS,
   MEDIA_UPLOAD_SESSIONS,
+  MEDIA_UPLOADS,
 } from './tokens';
 
 export interface MediaTusOptions {

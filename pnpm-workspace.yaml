@@ -17,8 +17,19 @@ minimumReleaseAgeExclude:
   - '@nestjs/authorization@1.0.0'
   - '@nestjs/storage@0.0.5'
   - '@nestjs/typeorm@12.0.3'
+  - '@nestjs/common@12.7.1'
+  - '@nestjs/core@12.7.1'
+  - '@nestjs/platform-express@12.7.1'
+  - '@nestjs/testing@12.7.1'
+  - '@turbo/darwin-64@2.11.16'
+  - '@turbo/darwin-arm64@2.11.16'
+  - '@turbo/linux-64@2.11.16'
+  - '@turbo/linux-arm64@2.11.16'
+  - '@turbo/windows-64@2.11.16'
+  - '@turbo/windows-arm64@2.11.16'
+  - 'turbo@2.11.16'
 overrides:
   # Every @dudousxd/nestjs-telescope release up to 3.3.0 (this repo installs 3.0.0) pins
   # better-sqlite3 11.10.0, which neither ships a prebuild for nor compiles on Node 26. Drop this once
   # the devDependency is on a telescope release with better-sqlite3 12.
-  '@dudousxd/nestjs-telescope>better-sqlite3': 12.11.1
+  '@dudousxd/nestjs-telescope>better-sqlite3': 13.2.0

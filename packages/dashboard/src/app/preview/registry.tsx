@@ -1,10 +1,10 @@
-import { type JSX, Suspense, lazy } from 'react';
+import { type JSX, lazy, Suspense } from 'react';
 import { mediaConsoleClient } from '../../client/media-console-client.js';
 import { Notice } from '../ui.js';
 import { HexPreview } from './HexPreview.js';
+import type { PreviewKind } from './kinds.js';
 import { NdjsonPreview } from './NdjsonPreview.js';
 import { TextPreview } from './TextPreview.js';
-import type { PreviewKind } from './kinds.js';
 import type { PreviewItem } from './types.js';
 
 /**

@@ -19,10 +19,10 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import { InMemoryDisk, StorageModule } from '@nestjs/storage';
 import { afterEach, describe, expect, it } from 'vitest';
 import { CAN_ANYONE_METADATA } from './controller-decorators';
+import { MediaModule, type MediaModuleOptions } from './media.module';
 import { MediaDirectUploadController } from './media-direct-upload.controller';
 import { MediaMultipartUploadController } from './media-multipart-upload.controller';
 import { MediaUploadController } from './media-upload.controller';
-import { MediaModule, type MediaModuleOptions } from './media.module';
 
 type User = { role: string };
 

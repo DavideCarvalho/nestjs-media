@@ -2,13 +2,13 @@
 import { describe, expect, it } from 'vitest';
 import {
   BYTES_PER_ROW,
-  PAGE_BYTES,
   clampOffset,
   describeWindow,
   formatHexColumn,
   formatOffset,
   hexRows,
   lastPageStart,
+  PAGE_BYTES,
   pageStart,
   parseOffset,
   windowLength,

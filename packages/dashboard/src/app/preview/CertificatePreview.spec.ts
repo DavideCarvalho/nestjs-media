@@ -5,12 +5,12 @@ import 'reflect-metadata';
 import * as x509 from '@peculiar/x509';
 import { describe, expect, it } from 'vitest';
 import {
-  type PemBlock,
   describePemBlock,
   describePemText,
   describeValidity,
   formatFingerprint,
   isPrivateKeyBlock,
+  type PemBlock,
   splitPemBlocks,
   validityState,
   validityTone,

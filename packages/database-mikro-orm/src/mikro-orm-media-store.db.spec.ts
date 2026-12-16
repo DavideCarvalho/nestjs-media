@@ -5,7 +5,7 @@ import { MikroORM } from '@mikro-orm/postgresql';
 import { GenericContainer, type StartedTestContainer, Wait } from 'testcontainers';
 import { afterAll, beforeAll } from 'vitest';
 import { MediaEntity } from './media.entity';
-import { MikroOrmMediaStore, ensureMediaSchema } from './mikro-orm-media-store';
+import { ensureMediaSchema, MikroOrmMediaStore } from './mikro-orm-media-store';
 
 let container: StartedTestContainer;
 let orm: MikroORM;

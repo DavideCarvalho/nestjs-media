@@ -1,10 +1,10 @@
 import {
+  diskCapabilities,
   type MediaStore,
   type MultipartDrivers,
+  multipartFor,
   type UploadSession,
   type UploadSessionStore,
-  diskCapabilities,
-  multipartFor,
 } from '@dudousxd/nestjs-media-core';
 import type { DataProvider, Entry, ExtensionContext } from '@dudousxd/nestjs-telescope';
 import { TELESCOPE_STORAGE } from '@dudousxd/nestjs-telescope';

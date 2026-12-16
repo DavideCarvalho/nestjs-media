@@ -5,7 +5,6 @@ import type { ObjectInsight } from '../client/types.js';
 import { previewKind } from './preview/kinds.js';
 import { PreviewBody } from './preview/registry.js';
 import type { PreviewItem } from './preview/types.js';
-import { Button, formatBytes } from './ui.js';
 import {
   DialogBackdrop,
   DialogClose,
@@ -14,6 +13,7 @@ import {
   DialogRoot,
   DialogTitle,
 } from './ui/dialog.js';
+import { Button, formatBytes } from './ui.js';
 
 // The renderers themselves live one per file under ./preview — a lightbox that knew how to parse
 // spreadsheets, databases, Parquet footers, zip directories and X.509 would be a file nobody could
@@ -36,7 +36,10 @@ export type { PreviewItem };
 function ObjectInsights({
   disk,
   objectKey,
-}: { disk: string; objectKey: string }): JSX.Element | null {
+}: {
+  disk: string;
+  objectKey: string;
+}): JSX.Element | null {
   const { data } = useQuery({
     queryKey: ['object-insights', disk, objectKey],
     queryFn: () => mediaConsoleClient.objectInsights(disk, objectKey),
@@ -131,7 +134,6 @@ export function Lightbox({
               tone="ghost"
               className="shrink-0"
               render={
-                // biome-ignore lint/a11y/useAnchorContent: Base UI's `render` prop clones this element with the Button's children; the link is not empty at runtime
                 <a
                   href={mediaConsoleClient.objectDownloadUrl(item.disk, item.key)}
                   download={item.name}
@@ -143,7 +145,6 @@ export function Lightbox({
             <Button
               tone="ghost"
               className="shrink-0"
-              // biome-ignore lint/a11y/useAnchorContent: Base UI's `render` prop clones this element with the Button's children; the link is not empty at runtime
               render={<a href={item.url} target="_blank" rel="noopener noreferrer" />}
             >
               Open ↗

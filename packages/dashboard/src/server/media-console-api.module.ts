@@ -8,9 +8,9 @@ import { MediaConsolesController } from './console-switcher.js';
 import { consoleController } from './controller-decorators.js';
 import { MediaDevToolsRegistration } from './dev-tools.js';
 import { MEDIA_DASHBOARD_FEDERATION, type MediaConsoleFederation } from './federation.js';
+import { MediaConsoleService } from './media-console.service.js';
 import { MediaConsoleActionsController } from './media-console-actions.controller.js';
 import { MediaConsoleReadController } from './media-console-read.controller.js';
-import { MediaConsoleService } from './media-console.service.js';
 import type { ObjectUrlConfig } from './object-urls.js';
 import {
   MEDIA_CONSOLE_OBJECT_INSIGHTS,

@@ -1,4 +1,5 @@
 import { defineTelescopeExtension } from '@dudousxd/nestjs-telescope';
+import { MediaWatcher } from './media.watcher';
 import { mediaDashboard } from './media-dashboard.spec-data';
 import {
   mediaActiveUploadCountProvider,
@@ -11,10 +12,9 @@ import {
   mediaStorageByDiskProvider,
   mediaStorageWritesOverTimeProvider,
   mediaUploadSuccessRateProvider,
-  mediaUploadThroughputProvider,
   mediaUploadsOverTimeProvider,
+  mediaUploadThroughputProvider,
 } from './media-data-providers';
-import { MediaWatcher } from './media.watcher';
 
 /** The first-class Telescope extension for nestjs-media: watcher + Media overview dashboard. */
 export function mediaTelescopeExtension(opts: { uploadHref?: string } = {}) {

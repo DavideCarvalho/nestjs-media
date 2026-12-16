@@ -11,8 +11,8 @@ import type {
 import { and, asc, count, eq, getTableColumns, gt, max, or, sql, sum } from 'drizzle-orm';
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3';
 import { decodeListCursor, encodeListCursor, isEncodedListCursor } from './list-cursor';
-import { mediaTableWithoutTenant } from './media-columns';
 import { mediaTable } from './media.schema';
+import { mediaTableWithoutTenant } from './media-columns';
 import { rejectSqliteSchema } from './schema-name';
 import { assertTenantColumn, nameContainsCondition, selectable, tenantCondition } from './tenancy';
 

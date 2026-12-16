@@ -8,7 +8,7 @@ import { GenericContainer, type StartedTestContainer, Wait } from 'testcontainer
 import { DataSource, type DataSourceOptions } from 'typeorm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mediaEntity } from './media.entity';
-import { TypeOrmMediaStore, ensureMediaSchema } from './typeorm-media-store';
+import { ensureMediaSchema, TypeOrmMediaStore } from './typeorm-media-store';
 
 const SCHEMA = `media_s_${randomBytes(4).toString('hex')}`;
 

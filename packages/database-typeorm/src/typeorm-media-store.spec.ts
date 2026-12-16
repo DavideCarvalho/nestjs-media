@@ -1,8 +1,8 @@
 import { runMediaStoreConformance } from '@dudousxd/nestjs-media-testing';
-import { DataSource, EntityManager } from 'typeorm';
+import { DataSource, EntityManager, type ObjectLiteral } from 'typeorm';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MediaEntity } from './media.entity';
-import { TypeOrmMediaStore, ensureMediaSchema } from './typeorm-media-store';
+import { ensureMediaSchema, TypeOrmMediaStore } from './typeorm-media-store';
 
 const sources: DataSource[] = [];
 
@@ -109,7 +109,7 @@ describe('TypeOrmMediaStore tenancy schema', () => {
     const failTenantWrite = vi.spyOn(EntityManager.prototype, 'query').mockImplementation(function (
       this: EntityManager,
       sql: string,
-      parameters?: unknown[],
+      parameters?: unknown[] | ObjectLiteral,
     ) {
       if (/SET\s+"?tenant_id"?/i.test(sql)) return Promise.reject(new Error('tenant write failed'));
       return query.call(this, sql, parameters);

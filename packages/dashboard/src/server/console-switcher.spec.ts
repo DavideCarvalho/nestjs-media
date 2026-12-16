@@ -6,7 +6,7 @@ import { type DynamicModule, type ExecutionContext, Global, Module } from '@nest
 import { NestFactory } from '@nestjs/core';
 import { InMemoryDisk, StorageModule } from '@nestjs/storage';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { type ConsoleDecision, authorizeByToken } from './console-authorize.js';
+import { authorizeByToken, type ConsoleDecision } from './console-authorize.js';
 import {
   AVIARY_CONSOLES_SLOT,
   type AviaryConsoleEntry,
@@ -17,11 +17,11 @@ import {
   readAviaryConsoles,
   registerAviaryConsole,
 } from './console-switcher.js';
+import { MediaDashboardModule } from './media-dashboard.module.js';
 import {
   MediaDashboardUiController,
   type MediaShellOptions,
 } from './media-dashboard-ui.controller.js';
-import { MediaDashboardModule } from './media-dashboard.module.js';
 
 const TOKEN = 'console-token-123';
 const holder = globalThis as Record<symbol, unknown>;

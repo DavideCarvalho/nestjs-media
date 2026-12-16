@@ -211,9 +211,7 @@ export class MediaConsoleAppInterceptor implements NestInterceptor {
     const name = selectedAppName(request);
     let scope: MediaConsoleScope = { federation, grant };
     if (name !== undefined) {
-      const app = Object.prototype.hasOwnProperty.call(federation.apps, name)
-        ? federation.apps[name]
-        : undefined;
+      const app = Object.hasOwn(federation.apps, name) ? federation.apps[name] : undefined;
       if (!app || (grant !== undefined && !grant.includes(name))) {
         throw new NotFoundException(`No app "${name}" on this console`);
       }

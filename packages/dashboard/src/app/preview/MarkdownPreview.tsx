@@ -4,8 +4,8 @@ import { marked } from 'marked';
 import { parseAsStringLiteral, useQueryState } from 'nuqs';
 import { type JSX, useMemo } from 'react';
 import { mediaConsoleClient } from '../../client/media-console-client.js';
-import { Alert, Button, Notice, formatBytes } from '../ui.js';
-import { FallbackCard, SAMPLE_TEXT_BYTES, readErrorMessage } from './shared.js';
+import { Alert, Button, formatBytes, Notice } from '../ui.js';
+import { FallbackCard, readErrorMessage, SAMPLE_TEXT_BYTES } from './shared.js';
 import type { PreviewItem } from './types.js';
 
 /**
@@ -33,6 +33,8 @@ export function renderMarkdown(source: string): string {
   // accidentally await into a render.
   const parsed = marked(source, { async: false, gfm: true });
   const fragment = DOMPurify.sanitize(parsed, { RETURN_DOM_FRAGMENT: true });
+  // `null` means the sanitizer could not parse the input at all: render nothing rather than raw HTML.
+  if (fragment === null) return '';
   for (const anchor of fragment.querySelectorAll('a[href]')) {
     anchor.setAttribute('target', '_blank');
     anchor.setAttribute('rel', 'noopener noreferrer');

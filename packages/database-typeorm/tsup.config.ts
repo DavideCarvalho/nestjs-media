@@ -13,7 +13,6 @@ export default defineConfig([
   {
     entry: { index: 'src/index.ts', 'nest/index': 'src/nest/index.ts' },
     format: ['esm'],
-    dts: true,
     clean: false,
     splitting: false,
     sourcemap: true,
@@ -23,7 +22,6 @@ export default defineConfig([
   {
     entry: { index: 'src/index.ts', 'nest/index': 'src/nest/index.ts' },
     format: ['cjs'],
-    dts: true,
     clean: false,
     splitting: false,
     sourcemap: true,

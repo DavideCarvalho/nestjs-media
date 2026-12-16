@@ -1,8 +1,8 @@
 import { InMemoryUploadSessionStore, storageOf } from '@dudousxd/nestjs-media-testing';
-import { InMemoryDisk, type Storage } from '@nestjs/storage';
+import { InMemoryDisk } from '@nestjs/storage';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ResumableUploadManager } from './resumable-upload';
-import { TusUploadHandler, parseTusMetadata } from './tus';
+import { parseTusMetadata, TusUploadHandler } from './tus';
 
 let disk: InMemoryDisk;
 let handler: TusUploadHandler;

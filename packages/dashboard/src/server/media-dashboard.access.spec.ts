@@ -18,13 +18,13 @@ import {
 import { NestFactory } from '@nestjs/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  authorizeByToken,
   type ConsoleAuthorizeResult,
   type ConsoleAuthorizer,
   MediaConsoleApiModule,
   MediaConsoleReadController,
   MediaDashboardModule,
   UseConsoleAuthorize,
-  authorizeByToken,
 } from './index.js';
 
 const STORE = Symbol.for('nestjs-media:store');

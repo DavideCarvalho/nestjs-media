@@ -5,7 +5,7 @@ import { type DynamicModule, type ExecutionContext, Global, Module } from '@nest
 import { NestFactory } from '@nestjs/core';
 import { InMemoryDisk, type Storage, StorageModule } from '@nestjs/storage';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { type ConsoleDecision, authorizeByToken } from './console-authorize.js';
+import { authorizeByToken, type ConsoleDecision } from './console-authorize.js';
 import {
   AVIARY_CONSOLES_SLOT,
   type AviaryConsoleEntry,

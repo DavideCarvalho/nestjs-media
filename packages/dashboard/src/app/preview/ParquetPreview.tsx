@@ -1,13 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
 import {
   type AsyncBuffer,
-  type FileMetaData,
-  type SchemaElement,
-  type SchemaTree,
   cachedAsyncBuffer,
+  type FileMetaData,
   parquetMetadataAsync,
   parquetReadObjects,
   parquetSchema,
+  type SchemaElement,
+  type SchemaTree,
 } from 'hyparquet';
 // Importing this evaluates a snappy WASM module at module scope, which is why this renderer is
 // behind the registry's `lazy()` boundary: nobody who never opens a Parquet file pays for it.
@@ -15,7 +15,7 @@ import { compressors } from 'hyparquet-compressors';
 import type { JSX } from 'react';
 import { mediaConsoleClient } from '../../client/media-console-client.js';
 import { DataTable } from '../DataTable.js';
-import { Alert, Notice, formatBytes } from '../ui.js';
+import { Alert, formatBytes, Notice } from '../ui.js';
 import { FallbackCard, readErrorMessage } from './shared.js';
 import type { PreviewItem } from './types.js';
 

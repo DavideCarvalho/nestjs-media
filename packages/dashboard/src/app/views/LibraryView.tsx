@@ -9,7 +9,7 @@ import { Skeleton } from '../../aviary-kit/ui/skeleton';
 import { mediaConsoleClient } from '../../client/media-console-client.js';
 import type { CollectionInfo, LibraryRecord } from '../../client/types.js';
 import { ImageIcon } from '../icons.js';
-import { Button, Notice, Panel, formatBytes, formatDate } from '../ui.js';
+import { Button, formatBytes, formatDate, Notice, Panel } from '../ui.js';
 import type { Route } from '../useHashRoute.js';
 
 function libraryHash(collection: string | undefined): string {
@@ -209,7 +209,6 @@ function RecordDetail({ route }: { route: Route }): JSX.Element {
                 // The record's original IS a disk object, so it saves through the same object route
                 // every file in the Disks view uses — the library needs no download path of its own.
                 render={
-                  // biome-ignore lint/a11y/useAnchorContent: Base UI's `render` prop clones this element with the Button's children; the link is not empty at runtime
                   <a
                     href={mediaConsoleClient.objectDownloadUrl(
                       detail.record.disk,

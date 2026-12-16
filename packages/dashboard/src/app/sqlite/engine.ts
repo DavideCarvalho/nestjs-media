@@ -1,8 +1,8 @@
-import sqlite3InitModule, { type SqlValue, type Sqlite3Static } from '@sqlite.org/sqlite-wasm';
+import sqlite3InitModule, { type Sqlite3Static, type SqlValue } from '@sqlite.org/sqlite-wasm';
 import { looksLikeSqliteFile, rangeDbFile } from './db-file.js';
 import { RangeReader } from './range-reader.js';
 import type { RangeTransport } from './range-transport.js';
-import { RANGE_VFS_NAME, type RangeVfsRegistry, installRangeVfs } from './range-vfs.js';
+import { installRangeVfs, RANGE_VFS_NAME, type RangeVfsRegistry } from './range-vfs.js';
 import type { SqliteQueryResult, SqliteTable } from './types.js';
 
 /**

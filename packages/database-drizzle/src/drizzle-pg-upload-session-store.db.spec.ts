@@ -4,7 +4,7 @@
 import type { UploadSession } from '@dudousxd/nestjs-media-core';
 import { sql } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { DrizzlePgUploadSessionStore, createMediaPgTables } from './pg';
+import { createMediaPgTables, DrizzlePgUploadSessionStore } from './pg';
 import {
   type PgTestDatabase,
   skipPgSpecs,

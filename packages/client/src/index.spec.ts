@@ -144,7 +144,7 @@ describe('streamChunksParallel', () => {
 
 describe('uploadMedia (back-compat)', () => {
   it('still creates a session then PATCHes sequentially', async () => {
-    const fetchImpl = vi.fn(async (_url: string, init: any) => ({
+    const fetchImpl = vi.fn(async (_url: string, _init: any) => ({
       ok: true,
       headers: new Map([
         ['Location', '/media/uploads/abc'],

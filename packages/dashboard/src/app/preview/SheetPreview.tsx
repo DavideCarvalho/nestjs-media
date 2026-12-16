@@ -4,7 +4,7 @@ import { type JSX, useMemo } from 'react';
 import * as XLSX from 'xlsx';
 import { mediaConsoleClient } from '../../client/media-console-client.js';
 import { DataTable } from '../DataTable.js';
-import { Button, Notice, formatBytes } from '../ui.js';
+import { Button, formatBytes, Notice } from '../ui.js';
 import { FallbackCard } from './shared.js';
 import type { PreviewItem } from './types.js';
 

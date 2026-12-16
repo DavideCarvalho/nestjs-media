@@ -1,7 +1,7 @@
 import { subscribe, unsubscribe } from 'node:diagnostics_channel';
 import { channelName } from '@dudousxd/nestjs-diagnostics';
 import { InMemoryUploadSessionStore, storageOf } from '@dudousxd/nestjs-media-testing';
-import { InMemoryDisk, type Storage } from '@nestjs/storage';
+import { InMemoryDisk } from '@nestjs/storage';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { ResumableUploadManager } from './resumable-upload';
 

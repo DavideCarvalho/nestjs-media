@@ -1,4 +1,4 @@
-import { type SqliteOkResponse, type SqliteRequest, isSqliteResponse } from './protocol.js';
+import { isSqliteResponse, type SqliteOkResponse, type SqliteRequest } from './protocol.js';
 import type { SqliteQueryResult, SqliteSession, SqliteTable } from './types.js';
 
 export type { SqliteQueryResult, SqliteSession, SqliteTable } from './types.js';

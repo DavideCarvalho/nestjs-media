@@ -12,11 +12,11 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import { InMemoryDisk, Storage, StorageModule } from '@nestjs/storage';
 import express from 'express';
 import { afterEach, describe, expect, it } from 'vitest';
+import { MediaModule, type MediaModuleOptions } from './media.module';
+import { MediaService } from './media.service';
 import { MediaDirectUploadController } from './media-direct-upload.controller';
 import { MediaMultipartUploadController } from './media-multipart-upload.controller';
 import { MediaUploadController } from './media-upload.controller';
-import { MediaModule, type MediaModuleOptions } from './media.module';
-import { MediaService } from './media.service';
 
 type User = { role: string };
 

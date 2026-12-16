@@ -39,20 +39,20 @@
   ],
   "scripts": {
     "prepack": "node ../../scripts/check-package-exports.mjs",
-    "build": "tsup",
+    "build": "tsup && node ../../scripts/emit-types.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.spec.json --noEmit"
   },
   "peerDependencies": {
-    "@dudousxd/nestjs-media-core": ">=0.11.0 <1.0.0"
+    "@dudousxd/nestjs-media-core": ">=0.11.0 <2.0.0"
   },
   "devDependencies": {
-    "@dudousxd/nestjs-media-core": "workspace:*",
+    "@dudousxd/nestjs-media-core": "^0.14.0",
     "@dudousxd/nestjs-media-testing": "workspace:*",
-    "@prisma/client": "6.19.3",
-    "@testcontainers/postgresql": "10.18.0",
-    "prisma": "6.19.3",
-    "tsup": "8.5.1",
-    "typescript": "5.9.3"
+    "@prisma/client": "7.10.1",
+    "@testcontainers/postgresql": "12.2.3",
+    "prisma": "7.10.1",
+    "tsup": "9.0.0",
+    "typescript": "7.0.2"
   },
   "engines": {
     "node": ">=24"

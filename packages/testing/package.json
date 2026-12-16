@@ -38,24 +38,24 @@
   ],
   "scripts": {
     "prepack": "node ../../scripts/check-package-exports.mjs",
-    "build": "tsup",
+    "build": "tsup && node ../../scripts/emit-types.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.spec.json --noEmit"
   },
   "peerDependencies": {
-    "@dudousxd/nestjs-media-core": ">=0.11.0 <1.0.0",
-    "vitest": "^2.0.0",
-    "@nestjs/storage": ">=0.0.5 <0.1.0"
+    "@dudousxd/nestjs-media-core": ">=0.11.0 <2.0.0",
+    "@nestjs/storage": ">=0.0.5 <2.0.0",
+    "vitest": "^2.0.0 || ^5.0.0"
   },
   "devDependencies": {
-    "@dudousxd/nestjs-media-core": "workspace:*",
-    "tsup": "8.5.1",
-    "typescript": "5.9.3",
-    "vitest": "2.1.9",
-    "@nestjs/storage": "0.0.5",
-    "@nestjs/common": "12.3.2",
-    "@nestjs/core": "12.3.2",
+    "@dudousxd/nestjs-media-core": "^0.14.0",
+    "@nestjs/common": "12.7.1",
+    "@nestjs/core": "12.7.1",
+    "@nestjs/storage": "^1.0.0",
     "reflect-metadata": "0.2.2",
-    "rxjs": "7.8.2"
+    "rxjs": "7.8.2",
+    "tsup": "9.0.0",
+    "typescript": "7.0.2",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=24"

@@ -19,7 +19,6 @@ export default defineConfig([
   {
     entry,
     format: ['esm'],
-    dts: true,
     clean: false,
     splitting: false,
     sourcemap: true,
@@ -29,7 +28,6 @@ export default defineConfig([
   {
     entry,
     format: ['cjs'],
-    dts: true,
     clean: false,
     splitting: false,
     sourcemap: true,

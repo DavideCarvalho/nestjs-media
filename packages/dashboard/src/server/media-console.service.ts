@@ -1,18 +1,18 @@
 import type { Readable } from 'node:stream';
 import {
-  type MediaRecord,
-  type MediaStore,
-  type MediaTenantMatch,
-  type MultipartDrivers,
-  type UploadSession,
-  type UploadSessionStore,
   assertMediaKey,
   canPresign,
   diskCapabilities,
   folderPrefix,
   hasPublicUrl,
   listFolderLevel,
+  type MediaRecord,
+  type MediaStore,
+  type MediaTenantMatch,
+  type MultipartDrivers,
   multipartFor,
+  type UploadSession,
+  type UploadSessionStore,
 } from '@dudousxd/nestjs-media-core';
 import {
   BadRequestException,
@@ -47,19 +47,19 @@ import type {
   UploadListResponse,
 } from '../client/types.js';
 import {
-  MALFORMED_DISK_CURSOR,
   decodeDiskCursor,
   encodeDiskCursor,
   isRejectedDriverCursor,
+  MALFORMED_DISK_CURSOR,
 } from './disk-cursor.js';
 import {
-  FEDERATED_APP_PARAM,
-  type MediaConsoleScope,
   currentMediaConsoleScope,
   describeFederation,
+  FEDERATED_APP_PARAM,
+  type MediaConsoleScope,
   seesLocalApp,
 } from './federation.js';
-import { ListQueryError, cursorPage } from './list-api.js';
+import { cursorPage, ListQueryError } from './list-api.js';
 import type {
   ObjectInsight,
   ObjectInsightProvider,
@@ -395,7 +395,7 @@ export class MediaConsoleService {
   }
 
   private diskOrThrow(disk: string): StorageDisk {
-    if (!this.storage || !this.storage.names().includes(disk)) {
+    if (!this.storage?.names().includes(disk)) {
       throw new NotFoundException(`Unknown disk: ${disk}`);
     }
     return this.storage.disk(disk);

@@ -1,9 +1,9 @@
 import { subscribe, unsubscribe } from 'node:diagnostics_channel';
-import { channelName } from '@dudousxd/nestjs-diagnostics';
 import type { DiagnosticEvent } from '@dudousxd/nestjs-diagnostics';
+import { channelName } from '@dudousxd/nestjs-diagnostics';
 import { storageOf } from '@dudousxd/nestjs-media-testing';
 import { InMemoryDisk } from '@nestjs/storage';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
 import { DirectUploadManager } from './direct-upload';
 import { UnsupportedOperationError } from './errors';
 import type { MultipartCreateOptions, MultipartPart, MultipartUploadDriver } from './types';
@@ -11,10 +11,10 @@ import type { MultipartCreateOptions, MultipartPart, MultipartUploadDriver } fro
 // --- Fake multipart side-car ---
 
 interface FakeMultipartDriver extends MultipartUploadDriver {
-  createMultipartUpload: ReturnType<typeof vi.fn>;
-  presignUploadPart: ReturnType<typeof vi.fn>;
-  completeMultipartUpload: ReturnType<typeof vi.fn>;
-  abortMultipartUpload: ReturnType<typeof vi.fn>;
+  createMultipartUpload: Mock<MultipartUploadDriver['createMultipartUpload']>;
+  presignUploadPart: Mock<MultipartUploadDriver['presignUploadPart']>;
+  completeMultipartUpload: Mock<MultipartUploadDriver['completeMultipartUpload']>;
+  abortMultipartUpload: Mock<MultipartUploadDriver['abortMultipartUpload']>;
 }
 
 function makeFakeDriver(): FakeMultipartDriver {

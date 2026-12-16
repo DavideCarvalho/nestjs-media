@@ -1,7 +1,7 @@
 import { MikroORM } from '@mikro-orm/sqlite';
 import { describe, expect, it } from 'vitest';
 import { MediaEntity, mediaEntity } from './media.entity';
-import { MikroOrmMediaStore, ensureMediaSchema } from './mikro-orm-media-store';
+import { ensureMediaSchema, MikroOrmMediaStore } from './mikro-orm-media-store';
 
 describe('the `schema` option', () => {
   it('builds one qualified entity per schema, and leaves MediaEntity unqualified', () => {

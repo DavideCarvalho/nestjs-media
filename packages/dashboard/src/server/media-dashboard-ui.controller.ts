@@ -19,7 +19,7 @@ import {
   resolveConsoleSignOut,
   resolveConsoleViewer,
 } from './console-shell.js';
-import { MEDIA_CONSOLE_ID, consoleSwitcherConfig, readAviaryConsoles } from './console-switcher.js';
+import { consoleSwitcherConfig, MEDIA_CONSOLE_ID, readAviaryConsoles } from './console-switcher.js';
 import { OpenToAuthorization } from './controller-decorators.js';
 import {
   MEDIA_DASHBOARD_API_PATH,

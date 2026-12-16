@@ -10,9 +10,9 @@ import type { MediaRecord } from './media-record';
 import type { MediaStore } from './media-store';
 import { ResumableUploadManager } from './resumable-upload';
 import {
+  canSeeRow,
   type MediaTenancyOption,
   type MediaTenantFilter,
-  canSeeRow,
   readTenancy,
   rowTenantId,
   tenantLabels,

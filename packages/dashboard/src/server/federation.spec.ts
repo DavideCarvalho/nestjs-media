@@ -6,13 +6,13 @@ import { lastValueFrom, of } from 'rxjs';
 import { describe, expect, it } from 'vitest';
 import { normalizeConsoleResult } from './console-authorize.js';
 import {
-  CONSOLE_APPS,
-  MediaConsoleAppInterceptor,
-  type MediaConsoleFederation,
   assertValidFederation,
+  CONSOLE_APPS,
   currentFederatedApp,
   describeFederation,
   grantedApps,
+  MediaConsoleAppInterceptor,
+  type MediaConsoleFederation,
   selectedAppName,
   withMediaConsoleScope,
 } from './federation.js';

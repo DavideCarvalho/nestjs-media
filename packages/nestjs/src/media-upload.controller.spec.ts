@@ -2,8 +2,8 @@ import { InMemoryUploadSessionStore } from '@dudousxd/nestjs-media-testing';
 import { InMemoryDisk, StorageModule } from '@nestjs/storage';
 import { Test } from '@nestjs/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { MediaUploadController } from './media-upload.controller';
 import { MediaModule } from './media.module';
+import { MediaUploadController } from './media-upload.controller';
 
 function mockRes() {
   const res = {

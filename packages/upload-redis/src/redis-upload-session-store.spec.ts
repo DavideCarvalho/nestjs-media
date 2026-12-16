@@ -49,7 +49,7 @@ function makeFakeRedis(): MinimalRedis & {
       }
       return keys.length;
     },
-    async scan(cursor: string | number, ...args: unknown[]): Promise<[string, string[]]> {
+    async scan(_cursor: string | number, ...args: unknown[]): Promise<[string, string[]]> {
       const matchIndex = args.indexOf('MATCH');
       const pattern = matchIndex >= 0 ? String(args[matchIndex + 1]) : '*';
       const regex = new RegExp(

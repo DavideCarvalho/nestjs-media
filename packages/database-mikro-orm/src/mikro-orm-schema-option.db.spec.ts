@@ -10,7 +10,7 @@ import { MikroORM as PgORM } from '@mikro-orm/postgresql';
 import { GenericContainer, type StartedTestContainer, Wait } from 'testcontainers';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mediaEntity } from './media.entity';
-import { MikroOrmMediaStore, ensureMediaSchema } from './mikro-orm-media-store';
+import { ensureMediaSchema, MikroOrmMediaStore } from './mikro-orm-media-store';
 
 const SCHEMA = `media_s_${randomBytes(4).toString('hex')}`;
 

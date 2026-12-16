@@ -257,10 +257,10 @@ describe('MediaConsoleService tenancy: disk browsing under pathPrefix', () => {
     );
     return { service, disk };
   }
-  const names = (listing: {
-    folders: Array<{ prefix: string }>;
-    data: Array<{ key: string }>;
-  }) => [...listing.folders.map((f) => f.prefix), ...listing.data.map((f) => f.key)];
+  const names = (listing: { folders: Array<{ prefix: string }>; data: Array<{ key: string }> }) => [
+    ...listing.folders.map((f) => f.prefix),
+    ...listing.data.map((f) => f.key),
+  ];
   const serve = { req: {}, res: {} } as never;
 
   it('a tenant browses only its own t/<tenantId>/, the levels above show just the way there', async () => {

@@ -37,7 +37,7 @@
   ],
   "scripts": {
     "prepack": "node ../../scripts/check-package-exports.mjs",
-    "build": "tsup",
+    "build": "tsup && node ../../scripts/emit-types.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.spec.json --noEmit"
   },
   "peerDependencies": {
@@ -49,12 +49,12 @@
   "devDependencies": {
     "@dudousxd/nestjs-media-client": "workspace:*",
     "@testing-library/react": "16.3.3",
-    "@types/react": "19.3.0",
-    "jsdom": "25.0.1",
-    "react": "19.3.1",
+    "@types/react": "19.3.4",
+    "jsdom": "31.3.0",
+    "react": "^19.3.1",
     "react-dom": "19.3.1",
-    "tsup": "8.5.1",
-    "typescript": "5.9.3"
+    "tsup": "9.0.0",
+    "typescript": "7.0.2"
   },
   "engines": {
     "node": ">=24"

@@ -9,10 +9,10 @@ import { drizzle } from 'drizzle-orm/node-postgres';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
+  createMediaPgTables,
   type DrizzlePgDatabase,
   DrizzlePgMediaStore,
   DrizzlePgUploadSessionStore,
-  createMediaPgTables,
 } from './pg';
 import { skipPgSpecs, startPgServer } from './test-support/pg-test-database';
 

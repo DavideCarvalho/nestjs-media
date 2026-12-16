@@ -37,34 +37,34 @@
   ],
   "scripts": {
     "prepack": "node ../../scripts/check-package-exports.mjs",
-    "build": "tsup",
+    "build": "tsup && node ../../scripts/emit-types.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.spec.json --noEmit"
   },
   "peerDependencies": {
-    "@dudousxd/nestjs-media-core": ">=0.11.0 <1.0.0",
+    "@dudousxd/nestjs-media-core": ">=0.11.0 <2.0.0",
     "@nestjs/common": "^12.1.0",
     "@nestjs/core": "^12.1.0",
-    "reflect-metadata": "^0.2.0",
-    "@nestjs/storage": ">=0.0.5 <0.1.0"
+    "@nestjs/storage": ">=0.0.5 <2.0.0",
+    "reflect-metadata": "^0.2.0"
   },
   "devDependencies": {
     "@dudousxd/nestjs-media-client": "workspace:*",
-    "@dudousxd/nestjs-media-core": "workspace:*",
+    "@dudousxd/nestjs-media-core": "^0.14.0",
     "@dudousxd/nestjs-media-disk-s3": "workspace:*",
     "@dudousxd/nestjs-media-testing": "workspace:*",
     "@nestjs/authorization": "1.0.0",
-    "@nestjs/common": "12.3.2",
-    "@nestjs/core": "12.3.2",
-    "@nestjs/platform-express": "12.3.2",
-    "@nestjs/testing": "12.3.2",
+    "@nestjs/common": "^12.7.0",
+    "@nestjs/core": "^12.7.0",
+    "@nestjs/platform-express": "12.7.1",
+    "@nestjs/storage": "^1.0.0",
+    "@nestjs/testing": "12.7.1",
     "@types/express": "5.0.6",
     "express": "5.3.0",
-    "reflect-metadata": "0.2.2",
+    "reflect-metadata": "^0.2.2",
     "rxjs": "7.8.2",
-    "testcontainers": "10.18.0",
-    "tsup": "8.5.1",
-    "typescript": "5.9.3",
-    "@nestjs/storage": "0.0.5"
+    "testcontainers": "12.2.3",
+    "tsup": "9.0.0",
+    "typescript": "7.0.2"
   },
   "engines": {
     "node": ">=24"

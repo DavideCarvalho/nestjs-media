@@ -1,6 +1,6 @@
 import sqlite3InitModule, { type Sqlite3Static } from '@sqlite.org/sqlite-wasm';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { type SqliteEngine, loadEngine, renderValue } from './engine.js';
+import { loadEngine, renderValue, type SqliteEngine } from './engine.js';
 import type { RangeTransport } from './range-transport.js';
 
 /**

@@ -13,8 +13,8 @@ import {
   mediaStorageByDiskProvider,
   mediaStorageWritesOverTimeProvider,
   mediaUploadSuccessRateProvider,
-  mediaUploadThroughputProvider,
   mediaUploadsOverTimeProvider,
+  mediaUploadThroughputProvider,
 } from './media-data-providers';
 import { MEDIA_MULTIPART, MEDIA_STORE, MEDIA_UPLOAD_SESSIONS } from './media-tokens';
 

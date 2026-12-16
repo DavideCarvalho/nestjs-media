@@ -2,6 +2,7 @@ import 'reflect-metadata';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import {
   type ArgumentsHost,
+  applyDecorators,
   type CanActivate,
   Catch,
   type ExceptionFilter,
@@ -13,7 +14,6 @@ import {
   type Type,
   UseFilters,
   UseGuards,
-  applyDecorators,
 } from '@nestjs/common';
 import { HttpAdapterHost, ModuleRef } from '@nestjs/core';
 import { CONSOLE_APPS, grantedApps } from './federation.js';
