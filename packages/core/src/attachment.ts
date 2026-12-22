@@ -4,6 +4,7 @@ import type { StorageSignedUrlRequest } from '@nestjs/storage';
 import { publishMedia } from './diagnostics';
 import type { ConversionPreset, ImageProcessor } from './image-processor';
 import { keySegment } from './keys';
+import { conversionLanes, firstRejection, settleInLanes } from './lanes';
 import { deleteKeys, fileUrl } from './storage-helpers';
 import type { MediaDisks } from './types';
 
@@ -146,19 +147,31 @@ export class AttachmentManager {
           'AttachmentManager: variants requested but no ImageProcessor was configured',
         );
       }
-      const original = await this.storage.disk(disk).getBuffer(path);
-      for (const preset of presets) {
-        const result = await this.imageProcessor.convert(original, preset);
+      const processor = this.imageProcessor;
+      const original = Buffer.isBuffer(input.contents)
+        ? input.contents
+        : await this.storage.disk(disk).getBuffer(path);
+      const names = new Set(presets.map((preset) => preset.name));
+      // Presets sharing a name share a key, and the last one wins: those stay one at a time.
+      const lanes = names.size === presets.length ? conversionLanes : undefined;
+      const results = await settleInLanes(presets, lanes, async (preset) => {
+        const result = await processor.convert(original, preset);
         const variantPath = `${dir}/variants/${preset.name}.${result.format}`;
         await this.storage.disk(disk).put(variantPath, result.data, {
           contentType: result.contentType,
         });
-        variants[preset.name] = {
+        return {
           disk,
           path: variantPath,
           size: result.data.byteLength,
           mimeType: result.contentType,
         };
+      });
+      const failure = firstRejection(results);
+      if (failure) throw failure.reason;
+      for (const [index, preset] of presets.entries()) {
+        const result = results[index];
+        if (result?.status === 'fulfilled') variants[preset.name] = result.value;
       }
     }
 

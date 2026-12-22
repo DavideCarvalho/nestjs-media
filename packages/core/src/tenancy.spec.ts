@@ -280,11 +280,10 @@ describe('MediaLibrary tenancy', () => {
     expect(await lib.list('Post', '1', 'gallery')).toHaveLength(5);
     expect(spy).toHaveBeenCalledTimes(1);
 
-    // One read for the replacement scan, one per delete (each is its own operation), one to stamp
-    // the new row. Per row, the scan alone would add 4 more.
+    // One read for the replacement scan and its deletes, one to stamp the new row. Not one per row.
     spy.mockClear();
     await lib.attach(file({ collection: 'avatar' }));
-    expect(spy).toHaveBeenCalledTimes(1 + 5 + 1);
+    expect(spy).toHaveBeenCalledTimes(1 + 1);
     expect(await lib.list('Post', '1', 'avatar')).toHaveLength(1);
   });
 

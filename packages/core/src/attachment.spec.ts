@@ -1,3 +1,4 @@
+import { Readable } from 'node:stream';
 import { storageOf } from '@dudousxd/nestjs-media-testing';
 import { InMemoryDisk, type Storage } from '@nestjs/storage';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -53,6 +54,42 @@ describe('AttachmentManager', () => {
     expect(att.variants.thumb?.path).toBe('attachments/att-1/variants/thumb.webp');
     expect(await disk.getText(att.variants.thumb?.path ?? '')).toBe('thumb-data');
     expect(proc.convert).toHaveBeenCalledTimes(1);
+  });
+
+  it('converts a Buffer without reading it back, and a stream after one read', async () => {
+    const read = vi.spyOn(disk, 'getBuffer');
+    const file = { fileName: 'a.png', mimeType: 'image/png' };
+    const variants = [{ name: 'thumb' }, { name: 'og' }];
+    const att = await manager(processor()).createFromFile(
+      { ...file, contents: Buffer.from('img') },
+      { variants },
+    );
+    expect(read).not.toHaveBeenCalled();
+    expect(Object.keys(att.variants)).toEqual(['thumb', 'og']);
+    await manager(processor()).createFromFile(
+      { ...file, contents: Readable.from([Buffer.from('img')]) },
+      { variants },
+    );
+    expect(read).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the last of two variants with one name', async () => {
+    const att = await manager({
+      async convert(_input, preset) {
+        // The first is slower: in parallel it would land last.
+        await new Promise((resolve) => setTimeout(resolve, preset.width === 1 ? 10 : 1));
+        return { data: Buffer.from(`w${preset.width}`), format: 'webp', contentType: 'image/webp' };
+      },
+    }).createFromFile(
+      { fileName: 'a.png', mimeType: 'image/png', contents: Buffer.from('img') },
+      {
+        variants: [
+          { name: 'thumb', width: 1 },
+          { name: 'thumb', width: 2 },
+        ],
+      },
+    );
+    expect(await disk.getText(att.variants.thumb?.path ?? '')).toBe('w2');
   });
 
   it('round-trips through toJSON / fromJSON', () => {
