@@ -21,6 +21,10 @@ export function dep(name, from) {
   return createRequire(join(root, 'packages', from, 'package.json'))(name);
 }
 
+/** The file {@link dep} loads. */
+dep.path = (name, from) =>
+  createRequire(join(root, 'packages', from, 'package.json')).resolve(name);
+
 /** `median [min-max]` of `values`. */
 export function spread(values, digits = 1) {
   const sorted = [...values].sort((a, b) => a - b);

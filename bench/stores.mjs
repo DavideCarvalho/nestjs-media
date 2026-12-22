@@ -3,6 +3,7 @@
 // Use a throwaway server: every adapter gets a new database, and none is removed afterwards.
 
 import { randomBytes } from 'node:crypto';
+import { createRequire } from 'node:module';
 import { env } from 'node:process';
 import { dep, pkg, record, report } from './lib.mjs';
 
@@ -13,7 +14,7 @@ const BIG = 2_000; // records in the one large collection
 const pg = dep('pg', 'database-typeorm');
 const server = new pg.Pool({ connectionString: env.PG_URL, max: 1 });
 
-// Counted at the driver: TypeORM and Drizzle both end in `pg.Client#query`.
+// Counted at the driver: every adapter ends in `pg.Client#query`.
 let log = [];
 let counting = false;
 const watched = new WeakSet();
@@ -41,7 +42,6 @@ async function explain(admin, entries) {
     if (!/^\s*select/i.test(text)) continue;
     const result = await admin.query({
       text: `explain (analyze, buffers, format json) ${text}`,
-      // MikroORM logs its values inlined.
       values: text.includes('$1') ? values : [],
     });
     const plan = result.rows[0]['QUERY PLAN'][0].Plan;
@@ -98,27 +98,12 @@ const adapters = {
   'typeorm, table older than the index': typeorm(true),
   async 'mikro-orm'(url, admin) {
     const { MikroOrmMediaStore, MediaEntity, ensureMediaSchema } = await pkg('database-mikro-orm');
+    watch(createRequire(dep.path('@mikro-orm/postgresql', 'database-mikro-orm'))('pg'));
     const { MikroORM } = dep('@mikro-orm/postgresql', 'database-mikro-orm');
     const orm = await MikroORM.init({
       clientUrl: url,
       entities: [MediaEntity],
       allowGlobalContext: true,
-      // Not on `pg.Client#query`: counted through MikroORM's query logger.
-      debug: ['query'],
-      loggerFactory: () => ({
-        log() {},
-        warn() {},
-        error() {},
-        setDebugMode() {},
-        isEnabled: () => true,
-        logQuery({ query, params, took }) {
-          // Logged once before it runs and once after.
-          if (took === undefined) return;
-          let n = 0;
-          const text = query.replace(/\?/g, () => `$${++n}`);
-          if (counting) log.push({ text, values: params ?? [] });
-        },
-      }),
     });
     await ensureMediaSchema(orm);
     await seed(admin, 'snake', false);
