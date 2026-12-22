@@ -214,6 +214,8 @@ export class PrismaMediaStore implements MediaStore {
           ...(and.length > 0 ? { AND: and } : {}),
           ...(cursor
             ? {
+                // Implied by the `OR`, but a range an index on `createdAt` can start from.
+                createdAt: { gte: cursor.createdAt },
                 OR: [
                   { createdAt: { gt: cursor.createdAt } },
                   { createdAt: cursor.createdAt, id: { gt: cursor.id } },

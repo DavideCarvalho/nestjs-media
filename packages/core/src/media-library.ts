@@ -11,6 +11,7 @@ import {
 } from './errors';
 import type { ConversionPreset, ImageProcessor } from './image-processor';
 import { keySegment } from './keys';
+import { conversionLanes, firstRejection, settleInLanes } from './lanes';
 import { type MediaCollectionConfig, MediaCollectionRegistry } from './media-collection';
 import type { MediaConversion, MediaRecord } from './media-record';
 import type { MediaStore } from './media-store';
@@ -180,7 +181,7 @@ export class MediaLibrary {
       );
       const match = tenantMatch(tenancy);
       for (const record of existing) {
-        if (matchesTenant(match, record.tenantId)) await this.delete(record.id);
+        if (matchesTenant(match, record.tenantId)) await this.remove(record);
       }
     }
 
@@ -248,15 +249,22 @@ export class MediaLibrary {
     const original = Buffer.isBuffer(input.contents)
       ? input.contents
       : await this.storage.disk(disk).getBuffer(path);
+    const presets = eager.filter(
+      (preset, index) => eager.findIndex((other) => other.name === preset.name) === index,
+    );
+    const results = await settleInLanes(presets, conversionLanes, (preset) =>
+      this.generateConversion(saved, preset, original),
+    );
+    // In preset order, whichever finished first.
     const generated: Record<string, MediaConversion> = {};
-    try {
-      for (const preset of eager) {
-        if (generated[preset.name]) continue;
-        generated[preset.name] = await this.generateConversion(saved, preset, original);
-      }
-    } catch (error) {
+    for (const [index, preset] of presets.entries()) {
+      const result = results[index];
+      if (result?.status === 'fulfilled') generated[preset.name] = result.value;
+    }
+    const failure = firstRejection(results);
+    if (failure) {
       if (Object.keys(generated).length > 0) await this.saveConversions(saved, generated);
-      throw error;
+      throw failure.reason;
     }
     return this.saveConversions(saved, generated);
   }
@@ -349,13 +357,17 @@ export class MediaLibrary {
 
   async delete(id: string): Promise<void> {
     const record = await this.get(id);
-    if (!record) return;
+    if (record) await this.remove(record);
+  }
+
+  /** Deletes a record just read (and checked against the tenant): files first, then the row. */
+  private async remove(record: MediaRecord): Promise<void> {
     await deleteKeys(this.storage, [
       { disk: record.disk, path: record.path },
       ...Object.values(record.conversions),
     ]);
-    await this.store.delete(id);
-    this.emit('delete', { id, ownerType: record.ownerType, ownerId: record.ownerId });
+    await this.store.delete(record.id);
+    this.emit('delete', { id: record.id, ownerType: record.ownerType, ownerId: record.ownerId });
   }
 
   /**
@@ -366,20 +378,24 @@ export class MediaLibrary {
     id: string,
     conversion?: string,
   ): Promise<{ record: MediaRecord; disk: string; path: string; fileName: string }> {
-    if (conversion) {
-      const record = await this.ensureConversion(id, conversion);
-      const variant = record.conversions[conversion];
-      if (!variant) throw new MediaNotFoundError(`${id}#${conversion}`);
-      const ext = variant.path.slice(variant.path.lastIndexOf('.'));
-      return {
-        record,
-        disk: variant.disk,
-        path: variant.path,
-        fileName: `${stripExtension(record.fileName)}-${conversion}${ext}`,
-      };
-    }
-    const record = await this.require(id);
-    return { record, disk: record.disk, path: record.path, fileName: record.fileName };
+    const record = conversion
+      ? await this.ensureConversion(id, conversion)
+      : await this.require(id);
+    return locationOf(record, conversion);
+  }
+
+  /**
+   * {@link locate} for a record this library just returned, without reading it again. Only a
+   * conversion the record doesn't have yet goes back to the store.
+   *
+   * @internal for `MediaService`, which reads the record first to authorize it.
+   */
+  async locateRecord(
+    record: MediaRecord,
+    conversion?: string,
+  ): Promise<{ record: MediaRecord; disk: string; path: string; fileName: string }> {
+    if (conversion && !record.conversions[conversion]) return this.locate(record.id, conversion);
+    return locationOf(record, conversion);
   }
 
   /**
@@ -393,6 +409,39 @@ export class MediaLibrary {
     const target = await this.locate(id, conversion);
     return fileUrl(this.storage.disk(target.disk), target.path, options);
   }
+
+  /**
+   * {@link url} for a record this library just returned (see {@link locateRecord}).
+   *
+   * @internal for `MediaService`.
+   */
+  async urlOfRecord(
+    record: MediaRecord,
+    conversion?: string,
+    options?: StorageSignedUrlRequest,
+  ): Promise<string> {
+    const target = await this.locateRecord(record, conversion);
+    return fileUrl(this.storage.disk(target.disk), target.path, options);
+  }
+}
+
+/** Where `record`'s file, or its generated `conversion`, is stored. */
+function locationOf(
+  record: MediaRecord,
+  conversion: string | undefined,
+): { record: MediaRecord; disk: string; path: string; fileName: string } {
+  if (!conversion) {
+    return { record, disk: record.disk, path: record.path, fileName: record.fileName };
+  }
+  const variant = record.conversions[conversion];
+  if (!variant) throw new MediaNotFoundError(`${record.id}#${conversion}`);
+  const ext = variant.path.slice(variant.path.lastIndexOf('.'));
+  return {
+    record,
+    disk: variant.disk,
+    path: variant.path,
+    fileName: `${stripExtension(record.fileName)}-${conversion}${ext}`,
+  };
 }
 
 function stripExtension(fileName: string): string {

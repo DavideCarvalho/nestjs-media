@@ -48,9 +48,9 @@ function buildMediaEntity(schema: string | undefined): EntitySchema<MediaRecord>
         update: false,
       },
     },
-    // Note: `ensureMediaSchema` only creates the table and adds missing columns
-    // non-destructively — it does NOT add indexes to an already-existing table, so
-    // pre-existing deployed tables need a manual `CREATE INDEX` migration for these.
+    // Note: on an already-existing table `ensureMediaSchema` adds missing columns and
+    // `idx_media_owner` only (plus `idx_media_tenant` with tenancy). The other indexes serve the
+    // dashboard; a table that predates them needs a manual `CREATE INDEX` migration.
     indices: [
       { name: 'idx_media_owner', columns: ['ownerType', 'ownerId', 'collection'] },
       { name: 'idx_media_collection', columns: ['collection'] },

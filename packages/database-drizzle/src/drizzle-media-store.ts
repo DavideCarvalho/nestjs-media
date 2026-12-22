@@ -8,7 +8,7 @@ import type {
   MediaRecord,
   MediaStore,
 } from '@dudousxd/nestjs-media-core';
-import { and, asc, count, eq, getTableColumns, gt, max, or, sql, sum } from 'drizzle-orm';
+import { and, asc, count, eq, getTableColumns, gt, gte, max, or, sql, sum } from 'drizzle-orm';
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3';
 import { decodeListCursor, encodeListCursor, isEncodedListCursor } from './list-cursor';
 import { mediaTable } from './media.schema';
@@ -48,6 +48,9 @@ export function createMediaTable(db: DB, options: { schema?: string } = {}): voi
   if (!columns.some((column) => column.name === 'tenant_id')) {
     db.run(sql`ALTER TABLE media ADD COLUMN tenant_id text`);
   }
+  db.run(
+    sql`CREATE INDEX IF NOT EXISTS idx_media_owner ON media (owner_type, owner_id, collection)`,
+  );
   db.run(sql`CREATE INDEX IF NOT EXISTS idx_media_collection ON media (collection)`);
   db.run(sql`CREATE INDEX IF NOT EXISTS idx_media_disk ON media (disk)`);
   db.run(sql`CREATE INDEX IF NOT EXISTS idx_media_created_at ON media (created_at)`);
@@ -204,6 +207,8 @@ export class DrizzleMediaStore implements MediaStore {
       ...(filter.tenant ? [tenantCondition(mediaTable.tenantId, filter.tenant)] : []),
       ...(cursor
         ? [
+            // Implied by the `or`, but a range an index on `created_at` can start from.
+            gte(mediaTable.createdAt, cursor.createdAt),
             or(
               gt(mediaTable.createdAt, cursor.createdAt),
               and(eq(mediaTable.createdAt, cursor.createdAt), gt(mediaTable.id, cursor.id)),

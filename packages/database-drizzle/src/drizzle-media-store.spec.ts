@@ -36,6 +36,21 @@ const record = {
   updatedAt: new Date(0),
 };
 
+describe('createMediaTable', () => {
+  it('adds the owner index to an existing table, and owner reads use it', () => {
+    const sqlite = new Database(':memory:');
+    sqlite.exec(LEGACY_TABLE);
+    createMediaTable(drizzle(sqlite));
+    const plan = sqlite
+      .prepare(
+        `EXPLAIN QUERY PLAN SELECT max(position) FROM media
+         WHERE owner_type = 'Post' AND owner_id = '1' AND collection = 'gallery'`,
+      )
+      .all() as Array<{ detail: string }>;
+    expect(plan[0]?.detail).toContain('idx_media_owner');
+  });
+});
+
 describe('DrizzleMediaStore on a table without tenant_id', () => {
   it('works with tenancy off, and enableTenancy fails with the fix until the column exists', async () => {
     const sqlite = new Database(':memory:');

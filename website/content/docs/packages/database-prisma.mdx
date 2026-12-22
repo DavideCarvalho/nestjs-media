@@ -38,6 +38,8 @@ model Media {
   tenantId         String?  @map("tenant_id") // only needed for tenancy
 
   @@index([ownerType, ownerId, collection])
+  @@index([createdAt, id])                 // the media dashboard's library list
+  @@index([collection, createdAt, id])     // the same, by collection
   @@index([tenantId, ownerType, ownerId, collection])
   @@map("media")
 }

@@ -179,3 +179,22 @@ describe('s3Multipart', () => {
     await expect(sidecar.listFolders('docs', { limit: 0 })).rejects.toThrow(RangeError);
   });
 });
+
+describe('uploadPart', () => {
+  it('sends exactly the chunk, from its own memory', async () => {
+    const pool = Buffer.from('..chunk..');
+    const chunk = pool.subarray(2, 7);
+    const bodies: Uint8Array[] = [];
+    const driver = s3Multipart({
+      bucket: 'media',
+      credentials: { accessKeyId: 'k', secretAccessKey: 's' },
+      fetch: (async (_url: URL, init: RequestInit) => {
+        bodies.push(init.body as Uint8Array);
+        return new Response(null, { headers: { etag: '"e"' } });
+      }) as unknown as typeof fetch,
+    });
+    await driver.uploadPart('a.bin', 'u', 1, chunk);
+    expect(Buffer.from(bodies[0] ?? []).toString()).toBe('chunk');
+    expect(bodies[0]?.buffer).toBe(chunk.buffer);
+  });
+});

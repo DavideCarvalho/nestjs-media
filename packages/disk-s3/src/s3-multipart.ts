@@ -301,7 +301,10 @@ class S3MultipartDriver implements S3Multipart {
         res = await this.fetchFn(url, {
           method,
           headers: signed,
-          ...(body ? { body: new Uint8Array(body) } : {}),
+          // A view, not a copy: a part is several MiB.
+          ...(body
+            ? { body: new Uint8Array(body.buffer as ArrayBuffer, body.byteOffset, body.byteLength) }
+            : {}),
         });
       } catch (error) {
         if (attempt < 3) continue;

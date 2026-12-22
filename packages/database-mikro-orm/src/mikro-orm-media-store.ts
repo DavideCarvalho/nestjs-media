@@ -344,8 +344,13 @@ export class MikroOrmMediaStore implements MediaStore {
 
   async nextOrder(ownerType: string, ownerId: string, collection: string): Promise<number> {
     const em = this.em.fork();
-    const rows = await em.find(this.entity, { ownerType, ownerId, collection });
-    return rows.reduce((max, r) => Math.max(max, r.order + 1), 0);
+    // The last row only, not the whole collection.
+    const [last] = await em.find(
+      this.entity,
+      { ownerType, ownerId, collection },
+      { fields: ['order'], orderBy: { order: 'desc' }, limit: 1 },
+    );
+    return last ? Math.max(0, last.order + 1) : 0;
   }
 
   async count(filter: MediaCountFilter = {}): Promise<number> {
@@ -395,6 +400,8 @@ export class MikroOrmMediaStore implements MediaStore {
       ...(filter.disk !== undefined ? { disk: filter.disk } : {}),
       ...(cursor !== null
         ? {
+            // Implied by the `$or`, but a range an index on `created_at` can start from.
+            createdAt: { $gte: cursor.createdAt },
             $or: [
               { createdAt: { $gt: cursor.createdAt } },
               { createdAt: cursor.createdAt, id: { $gt: cursor.id } },

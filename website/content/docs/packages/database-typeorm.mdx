@@ -33,6 +33,8 @@ new TypeOrmMediaStore(ds, { autoCreateSchema: false }); // you own migrations
 await ensureMediaSchema(ds);                             // or call it explicitly at boot
 ```
 
+It also adds the `idx_media_owner` index to a table created before that index existed, since reads by owner scan the table without it. A failure there is logged and never stops the boot. On a very large Postgres table, create it first with `CREATE INDEX CONCURRENTLY idx_media_owner ON media ("ownerType", "ownerId", collection)`, so the boot doesn't hold writes while it builds.
+
 The entity is declared via `EntitySchema` (not decorators), so the package carries no decorator-metadata build requirement, and `order` maps to a `position` column to avoid the reserved word.
 
 The entity also declares a nullable `tenant_id` (and the `idx_media_tenant` index), used only for [tenancy](/docs/concepts/tenancy). Auto-schema adds it to an existing table only once tenancy is on (`ensureMediaSchema(ds, { tenancy: true })` does the same by hand); while tenancy is off the store never reads or writes it.

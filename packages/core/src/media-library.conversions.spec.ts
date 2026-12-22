@@ -193,6 +193,57 @@ describe('MediaLibrary conversions', () => {
     expect(Object.keys((await store.find('id-1'))?.conversions ?? {})).toEqual(['thumb']);
   });
 
+  it('converts eager presets in parallel, recorded in preset order whichever finishes first', async () => {
+    let running = 0;
+    let peak = 0;
+    const delays: Record<string, number> = { thumb: 15, og: 8, hero: 1 };
+    const lib = new MediaLibrary({
+      storage,
+      store,
+      imageProcessor: {
+        async convert(input, preset) {
+          running += 1;
+          peak = Math.max(peak, running);
+          await new Promise((resolve) => setTimeout(resolve, delays[preset.name]));
+          running -= 1;
+          return { data: input, format: 'webp', contentType: 'image/webp' };
+        },
+      },
+      collections: [
+        {
+          name: 'gallery',
+          conversions: ['thumb', 'og', 'hero'].map((name) => ({ name, eager: true })),
+        },
+      ],
+      idGenerator: () => 'id-1',
+    });
+    const media = await lib.attach(attachInput);
+    expect(peak).toBe(3);
+    expect(Object.keys(media.conversions)).toEqual(['thumb', 'og', 'hero']);
+  });
+
+  it('records a conversion that was already running when another failed', async () => {
+    const lib = new MediaLibrary({
+      storage,
+      store,
+      imageProcessor: {
+        async convert(input, preset) {
+          if (preset.name === 'thumb') throw new Error('boom');
+          await new Promise((resolve) => setTimeout(resolve, 5));
+          return { data: input, format: 'webp', contentType: 'image/webp' };
+        },
+      },
+      collections: [
+        { name: 'gallery', conversions: ['thumb', 'og'].map((name) => ({ name, eager: true })) },
+      ],
+      idGenerator: () => 'id-1',
+    });
+    await expect(lib.attach(attachInput)).rejects.toThrow('boom');
+    // Its file is on the disk, so the record has to know it (or deleting the record would leak it).
+    expect(Object.keys((await store.find('id-1'))?.conversions ?? {})).toEqual(['og']);
+    expect(await disk.exists('Post/1/gallery/id-1/conversions/og.webp')).toBe(true);
+  });
+
   it('generates a lazy conversion once when it is requested concurrently', async () => {
     const processor = fakeProcessor();
     const lib = new MediaLibrary({

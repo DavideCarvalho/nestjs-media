@@ -9,7 +9,7 @@ import type {
 import { storageOf } from '@dudousxd/nestjs-media-testing';
 import { HttpException } from '@nestjs/common';
 import { InMemoryDisk, S3Disk, type Storage } from '@nestjs/storage';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { MediaConsoleService } from './media-console.service.js';
 
 function fakeStorage(): Storage {
@@ -298,6 +298,34 @@ describe('MediaConsoleService — actions', () => {
     const service = new MediaConsoleService(storageOf({ primary: disk }), null, null, true);
     await service.moveFolder('primary', 'src', 'primary', 'dst/');
     expect(disk.keys()).toEqual(['dst/.keep', 'dst/a.txt', 'dst/sub/b.txt']);
+  });
+
+  it('transfers a folder a few files at a time, and stops at the first failure', async () => {
+    const names = Array.from({ length: 30 }, (_, i) => `src/${String(i).padStart(2, '0')}`);
+    const disk = await seeded(names);
+    const service = new MediaConsoleService(storageOf({ primary: disk }), null, null, true);
+    const move = disk.move.bind(disk);
+    let running = 0;
+    let peak = 0;
+    const spy = vi.spyOn(disk, 'move').mockImplementation(async (...args) => {
+      running += 1;
+      peak = Math.max(peak, running);
+      await new Promise((resolve) => setTimeout(resolve, 1));
+      running -= 1;
+      if (args[0] === 'src/10') throw new Error('disk full');
+      return move(...args);
+    });
+    await expect(service.moveFolder('primary', 'src', 'primary', 'dst')).rejects.toThrow(
+      'disk full',
+    );
+    expect(peak).toBe(8);
+    expect(running).toBe(0);
+    expect(spy.mock.calls.length).toBeLessThan(30);
+    // Every file is in exactly one place, and a second run finishes the job.
+    expect(disk.keys()).toHaveLength(30);
+    spy.mockImplementation(move);
+    await service.moveFolder('primary', 'src', 'primary', 'dst');
+    expect(disk.keys()).toEqual(names.map((name) => name.replace('src', 'dst')));
   });
 
   it('rejects moving a folder into itself or a descendant (same disk)', async () => {
