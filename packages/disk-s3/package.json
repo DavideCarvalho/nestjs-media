@@ -1,6 +1,6 @@
 {
   "name": "@dudousxd/nestjs-media-disk-s3",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "nestjs-media S3 multipart side-car for @nestjs/storage S3Disk (native multipart + folder listing)",
   "license": "MIT",
   "repository": {
