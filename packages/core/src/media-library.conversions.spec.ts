@@ -118,8 +118,8 @@ describe('MediaLibrary conversions', () => {
     expect(await disk.getText('Post/1/gallery/id-1/conversions/hero.webp')).toBe('hero:IMG');
     expect(processor.convert).toHaveBeenCalledTimes(3);
     expect(find).not.toHaveBeenCalled();
-    // One save for the new record, one for its conversions.
-    expect(save).toHaveBeenCalledTimes(2);
+    // Once, complete: nobody reads the record before its conversions are there.
+    expect(save).toHaveBeenCalledTimes(1);
     expect((await store.find('id-1'))?.conversions).toEqual(media.conversions);
   });
 

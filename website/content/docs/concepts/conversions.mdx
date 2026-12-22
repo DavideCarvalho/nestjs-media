@@ -66,7 +66,7 @@ Mark a preset `eager` and it's generated synchronously during `attach`, so it's 
 { name: 'og', width: 1200, height: 630, eager: true }
 ```
 
-All eager presets of an `attach` share one read of the original: none at all when `contents` was a Buffer, one `disk.get` when it was a stream. The record is then saved once with every generated variant. They run in parallel, at most four at once in the process, and are recorded in preset order. If a preset fails, no further one starts; the variants already generated are still saved on the record, and `attach` rethrows the error.
+All eager presets of an `attach` share one read of the original: none at all when `contents` was a Buffer, one `disk.get` when it was a stream. The record is written once, with every generated variant, so it appears only when they are ready. They run in parallel, at most four at once in the process, and are recorded in preset order. If a preset fails, no further one starts; the variants already generated are still saved on the record, and `attach` rethrows the error.
 
 <Callout type="info" title="Background dispatch is a later phase">
 Eager conversions run synchronously today — the dependable baseline. A durable/bullmq dispatcher (so eager generation rides the workflow engine's replay + dead-letter and doesn't block the request) is on the roadmap. Until then, keep heavy eager work to a small number of presets, and lean on lazy for the long tail.

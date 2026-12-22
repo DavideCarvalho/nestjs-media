@@ -211,7 +211,7 @@ export class MediaLibrary {
     const order = await this.store.nextOrder(input.ownerType, input.ownerId, input.collection);
     const timestamp = this.now();
 
-    const saved = await this.store.save({
+    const record: MediaRecord = {
       id,
       ownerType: input.ownerType,
       ownerId: input.ownerId,
@@ -228,7 +228,12 @@ export class MediaLibrary {
       createdAt: timestamp,
       updatedAt: timestamp,
       ...(tenancy.enabled ? { tenantId: tenantId ?? null } : {}),
-    });
+    };
+
+    // Eager presets are generated before the record is written, so it is written once, complete. A
+    // failure still records the file and the variants that made it, then is thrown.
+    const { conversions, failure } = await this.convertEagerly(record, config, input.contents);
+    const saved = await this.store.save({ ...record, conversions });
 
     this.emit('attach', {
       id: saved.id,
@@ -240,33 +245,47 @@ export class MediaLibrary {
       size: saved.size,
       mimeType: saved.mimeType,
     });
+    for (const [conversion, variant] of Object.entries(conversions)) {
+      this.emit('conversion', { id: saved.id, conversion, path: variant.path });
+    }
+    if (failure) throw failure.reason;
+    return saved;
+  }
 
-    // Eager presets are generated synchronously now (the durable/bullmq dispatcher
-    // is a later phase; sync is the baseline fallback).
-    const eager = (config.conversions ?? []).filter((p) => p.eager);
-    if (eager.length === 0) return saved;
-    if (!this.imageProcessor) throw new ImageProcessorMissingError();
-    const original = Buffer.isBuffer(input.contents)
-      ? input.contents
-      : await this.storage.disk(disk).getBuffer(path);
+  /** The eager variants of a file just written, in preset order, and the first failure if any. */
+  private async convertEagerly(
+    record: MediaRecord,
+    config: MediaCollectionConfig,
+    contents: Buffer | Readable,
+  ): Promise<{
+    conversions: Record<string, MediaConversion>;
+    failure?: { reason: unknown } | undefined;
+  }> {
+    const eager = (config.conversions ?? []).filter((preset) => preset.eager);
+    if (eager.length === 0) return { conversions: {} };
+    if (!this.imageProcessor) {
+      return { conversions: {}, failure: { reason: new ImageProcessorMissingError() } };
+    }
     const presets = eager.filter(
       (preset, index) => eager.findIndex((other) => other.name === preset.name) === index,
     );
+    let original: Buffer;
+    try {
+      original = Buffer.isBuffer(contents)
+        ? contents
+        : await this.storage.disk(record.disk).getBuffer(record.path);
+    } catch (reason) {
+      return { conversions: {}, failure: { reason } };
+    }
     const results = await settleInLanes(presets, conversionLanes, (preset) =>
-      this.generateConversion(saved, preset, original),
+      this.generateConversion(record, preset, original),
     );
-    // In preset order, whichever finished first.
-    const generated: Record<string, MediaConversion> = {};
+    const conversions: Record<string, MediaConversion> = {};
     for (const [index, preset] of presets.entries()) {
       const result = results[index];
-      if (result?.status === 'fulfilled') generated[preset.name] = result.value;
+      if (result?.status === 'fulfilled') conversions[preset.name] = result.value;
     }
-    const failure = firstRejection(results);
-    if (failure) {
-      if (Object.keys(generated).length > 0) await this.saveConversions(saved, generated);
-      throw failure.reason;
-    }
-    return this.saveConversions(saved, generated);
+    return { conversions, failure: firstRejection(results) };
   }
 
   /**
