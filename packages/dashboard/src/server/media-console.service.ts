@@ -113,6 +113,36 @@ function matchesName(record: MediaRecord, text: string): boolean {
   );
 }
 
+/** Files of one folder transferred at once: within one disk, and between two. */
+const SAME_DISK_TRANSFERS = 8;
+const CROSS_DISK_TRANSFERS = 4;
+
+/**
+ * Runs `task` over `items`, at most `limit` at once. After a failure no further item starts; the
+ * ones running finish, then the first failure is thrown.
+ */
+async function eachBounded<T>(
+  items: readonly T[],
+  limit: number,
+  task: (item: T) => Promise<void>,
+): Promise<void> {
+  let next = 0;
+  let failure: { error: unknown } | undefined;
+  const lane = async (): Promise<void> => {
+    while (!failure && next < items.length) {
+      const item = items[next] as T;
+      next += 1;
+      try {
+        await task(item);
+      } catch (error) {
+        failure ??= { error };
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, lane));
+  if (failure) throw failure.error;
+}
+
 /** Last path segment of a folder prefix, ignoring a trailing slash. */
 function lastSegment(prefix: string): string {
   const trimmed = prefix.replace(/\/+$/, '');
@@ -703,15 +733,11 @@ export class MediaConsoleService {
     for await (const entry of source.listAll({ prefix: fromPrefix, limit: SWEEP_LIMIT })) {
       if (isAddressable(entry.key)) keys.push(entry.key);
     }
-    for (const key of keys) {
-      await this.transferKey(
-        op,
-        fromDisk,
-        key,
-        toDisk,
-        `${toPrefix}${key.slice(fromPrefix.length)}`,
-      );
-    }
+    // Between disks the bytes stream through this process; on one disk the store copies them.
+    const limit = fromDisk === toDisk ? SAME_DISK_TRANSFERS : CROSS_DISK_TRANSFERS;
+    await eachBounded(keys, limit, (key) =>
+      this.transferKey(op, fromDisk, key, toDisk, `${toPrefix}${key.slice(fromPrefix.length)}`),
+    );
   }
 
   async listUploads(filter: { disk?: string; prefix?: string }): Promise<UploadListResponse> {
