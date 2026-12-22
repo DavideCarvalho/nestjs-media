@@ -146,6 +146,35 @@ describe('MediaService attach/delete/url with authorize', () => {
   });
 });
 
+describe('MediaService reads', () => {
+  it('reads the record once to authorize and serve it', async () => {
+    const { base, record } = await boot();
+    const find = vi.spyOn(InMemoryMediaStore.prototype, 'find');
+    try {
+      expect((await fetch(`${base}/files/${record.id}`)).status).toBe(200);
+      expect(find).toHaveBeenCalledTimes(1);
+    } finally {
+      find.mockRestore();
+    }
+  });
+
+  it('still works on a library double without the record methods', async () => {
+    const record = { id: 'a', disk: 'local', path: 'p', conversions: {} } as never;
+    const library: Partial<MediaLibrary> = {
+      locate: async () => ({ record, disk: 'local', path: 'p', fileName: 'a' }),
+      url: async (id) => `url:${id}`,
+    };
+    const media = new MediaService(
+      null,
+      library as MediaLibrary,
+      null,
+      {} as AttachmentManager,
+      null,
+    );
+    expect(await media.url('a')).toBe('url:a');
+  });
+});
+
 describe('MediaService.delete failures', () => {
   function service(library: Partial<MediaLibrary> | null): MediaService {
     return new MediaService(

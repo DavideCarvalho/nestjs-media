@@ -129,7 +129,12 @@ export class MediaService implements OnApplicationBootstrap {
     const { user, ...serve } = options;
     const record = await this.find(id);
     await this.check(this.caller(user, serve.req), 'read', record);
-    const target = await this.library.locate(id, conversion);
+    // The record just read, when the library can use it: no second read.
+    const library = this.library;
+    const target =
+      typeof library.locateRecord === 'function'
+        ? await library.locateRecord(record, conversion)
+        : await (library as MediaLibrary).locate(id, conversion);
     return serveFile(requireStorage(this.storage).disk(target.disk), target.path, {
       disposition: 'inline',
       filename: target.fileName,
@@ -147,8 +152,12 @@ export class MediaService implements OnApplicationBootstrap {
     options: StorageSignedUrlRequest & MediaCaller = {},
   ): Promise<string> {
     const { user, ...signed } = options;
-    await this.check(user, 'read', await this.find(id));
-    return this.library.url(id, conversion, signed);
+    const record = await this.find(id);
+    await this.check(user, 'read', record);
+    const library = this.library;
+    return typeof library.urlOfRecord === 'function'
+      ? library.urlOfRecord(record, conversion, signed)
+      : (library as MediaLibrary).url(id, conversion, signed);
   }
 
   /** `library.attach()`, after `authorize` (`attach`) on the owner and collection. */
