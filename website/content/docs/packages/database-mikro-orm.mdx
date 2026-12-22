@@ -23,6 +23,8 @@ MikroORM gives non-destructive create + add-column for free via `updateSchema({ 
 
 The entity is an `EntitySchema` with `order` mapped to a `position` column. JSON columns carry `customProperties` and `conversions`.
 
+It declares `idx_media_owner` on `(owner_type, owner_id, collection)`, the columns reads by owner filter on: `ensureMediaSchema(orm)` adds it to an existing table, or your next MikroORM migration does.
+
 The entity also declares a nullable, lazy `tenant_id` (with the `idx_media_tenant` index), used only for [tenancy](/docs/concepts/tenancy). The store never reads or writes it while tenancy is off.
 
 On MySQL, `ensureMediaSchema(orm)` creates `idx_media_tenant` with 191-character column prefixes, so its four `varchar(255)` columns fit InnoDB's key limit in `utf8mb4`. A MikroORM migration generates that index without prefixes, so write it by hand there: `create index idx_media_tenant on media (tenant_id(191), owner_type(191), owner_id(191), collection(191))`.
