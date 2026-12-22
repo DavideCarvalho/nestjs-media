@@ -67,6 +67,7 @@ The real `S3Disk` and the real sharp over an in-memory S3 that counts requests a
 - Conversions run at most 4 at once in the process. One attach is faster; 8 at once already filled
   sharp's threads, and their ranges overlap: no claim there. CPU is unchanged, as expected.
 - The S3 requests of an attach are the same: one per file written.
+- The `listByOwner` in every attach is the in-memory store's own `nextOrder`, not an extra query.
 - `MediaService.url`: one SQL read less per call. With an in-memory store the time says nothing.
 - Replacing a single-file collection: one read less per replaced record, no measurable time.
 
