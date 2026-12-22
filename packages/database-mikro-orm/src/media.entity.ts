@@ -33,6 +33,7 @@ function buildMediaEntity(schema: string | undefined): EntitySchema<MediaRecord>
       tenantId: { type: 'string', fieldName: 'tenant_id', nullable: true, lazy: true },
     },
     indexes: [
+      { name: 'idx_media_owner', properties: ['ownerType', 'ownerId', 'collection'] },
       { name: 'idx_media_collection', properties: ['collection'] },
       { name: 'idx_media_disk', properties: ['disk'] },
       { name: 'idx_media_created_at', properties: ['createdAt'] },

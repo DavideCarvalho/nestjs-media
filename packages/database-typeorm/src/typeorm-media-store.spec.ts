@@ -41,35 +41,124 @@ describe('ensureMediaSchema', () => {
   });
 });
 
-describe('TypeOrmMediaStore tenancy schema', () => {
-  const record = {
-    id: 'a',
-    ownerType: 'Post',
-    ownerId: '1',
-    collection: 'gallery',
-    name: 'a',
-    fileName: 'a.txt',
-    mimeType: 'text/plain',
-    size: 1,
-    disk: 'local',
-    path: 'p',
-    order: 0,
-    customProperties: {},
-    conversions: {},
-    createdAt: new Date(0),
-    updatedAt: new Date(0),
-  };
+const record = {
+  id: 'a',
+  ownerType: 'Post',
+  ownerId: '1',
+  collection: 'gallery',
+  name: 'a',
+  fileName: 'a.txt',
+  mimeType: 'text/plain',
+  size: 1,
+  disk: 'local',
+  path: 'p',
+  order: 0,
+  customProperties: {},
+  conversions: {},
+  createdAt: new Date(0),
+  updatedAt: new Date(0),
+};
 
-  async function legacyTable(ds: DataSource): Promise<void> {
-    await ds.query(`CREATE TABLE media (
+/** The table of a release without `tenant_id` and without indexes. */
+async function legacyTable(ds: DataSource): Promise<void> {
+  await ds.query(`CREATE TABLE media (
       id varchar PRIMARY KEY NOT NULL, ownerType varchar NOT NULL, ownerId varchar NOT NULL,
       collection varchar NOT NULL, name varchar NOT NULL, fileName varchar NOT NULL,
       mimeType varchar NOT NULL, size integer NOT NULL, disk varchar NOT NULL, path varchar NOT NULL,
       position integer NOT NULL, customProperties text NOT NULL, conversions text NOT NULL,
       createdAt varchar NOT NULL, updatedAt varchar NOT NULL
     )`);
-  }
+}
 
+/** The statements `run` sends. */
+async function statements(ds: DataSource, run: () => Promise<unknown>): Promise<string[]> {
+  const sent: string[] = [];
+  const logger = ds.logger;
+  const spy = vi.spyOn(logger, 'logQuery').mockImplementation((query) => {
+    sent.push(query);
+  });
+  try {
+    await run();
+  } finally {
+    spy.mockRestore();
+  }
+  return sent;
+}
+
+describe('TypeOrmMediaStore owner index', () => {
+  const indexNames = async (ds: DataSource) => {
+    const qr = ds.createQueryRunner();
+    try {
+      return (await qr.getTable('media'))?.indices.map((index) => index.name) ?? [];
+    } finally {
+      await qr.release();
+    }
+  };
+
+  it('is added to an existing table, once', async () => {
+    const ds = await makeDataSource();
+    await legacyTable(ds);
+    await new TypeOrmMediaStore(ds).save(record);
+    await new TypeOrmMediaStore(ds).find('a');
+    expect(await indexNames(ds)).toEqual(['idx_media_owner']);
+  });
+
+  it('is skipped when another index already starts with its columns', async () => {
+    const ds = await makeDataSource();
+    await legacyTable(ds);
+    await ds.query('CREATE INDEX mine ON media (ownerType, ownerId, collection, position)');
+    await new TypeOrmMediaStore(ds).save(record);
+    expect(await indexNames(ds)).toEqual(['mine']);
+  });
+
+  it('never fails the boot when it cannot be created', async () => {
+    const ds = await makeDataSource();
+    await legacyTable(ds);
+    // The name is taken by another table's index.
+    await ds.query('CREATE TABLE other (x integer)');
+    await ds.query('CREATE INDEX idx_media_owner ON other (x)');
+    const log = vi.spyOn(ds.logger, 'log').mockImplementation(() => {});
+    const store = new TypeOrmMediaStore(ds);
+    await store.save(record);
+    expect(await store.listByOwner('Post', '1')).toHaveLength(1);
+    expect(log).toHaveBeenCalledWith(
+      'warn',
+      expect.stringContaining('idx_media_owner'),
+      expect.anything(),
+    );
+  });
+});
+
+describe('TypeOrmMediaStore.save', () => {
+  it('writes a new or an existing record in one statement', async () => {
+    const ds = await makeDataSource();
+    const store = new TypeOrmMediaStore(ds);
+    await store.find('boot');
+    expect(await statements(ds, () => store.save(record))).toHaveLength(1);
+    const renamed = { ...record, name: 'renamed', conversions: { t: { disk: 'd', path: 'p' } } };
+    expect(await statements(ds, () => store.save(renamed))).toHaveLength(1);
+    expect(await store.find('a')).toMatchObject({
+      name: 'renamed',
+      conversions: { t: { disk: 'd', path: 'p' } },
+      createdAt: record.createdAt,
+    });
+  });
+
+  it('keeps insert and update events apart for a subscriber that sees the entity', async () => {
+    const ds = await makeDataSource();
+    const events: string[] = [];
+    ds.subscribers.push({
+      afterInsert: () => void events.push('insert'),
+      afterUpdate: () => void events.push('update'),
+    });
+    const store = new TypeOrmMediaStore(ds);
+    await store.save(record);
+    await store.save({ ...record, name: 'renamed' });
+    expect(events).toEqual(['insert', 'update']);
+  });
+});
+
+describe('TypeOrmMediaStore tenancy schema', () => {
   it('with tenancy off, never adds or touches tenant_id on an existing table', async () => {
     const ds = await makeDataSource();
     await legacyTable(ds);

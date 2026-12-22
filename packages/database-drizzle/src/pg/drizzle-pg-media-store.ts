@@ -8,7 +8,7 @@ import type {
   MediaRecord,
   MediaStore,
 } from '@dudousxd/nestjs-media-core';
-import { and, asc, count, eq, getTableColumns, gt, max, or, sum } from 'drizzle-orm';
+import { and, asc, count, eq, getTableColumns, gt, gte, max, or, sum } from 'drizzle-orm';
 import { decodeListCursor, encodeListCursor, isEncodedListCursor } from '../list-cursor';
 import { assertTenantColumn, nameContainsCondition, selectable, tenantCondition } from '../tenancy';
 import type { DrizzlePgDatabase } from './db';
@@ -181,6 +181,8 @@ export class DrizzlePgMediaStore implements MediaStore {
       ...(filter.tenant ? [tenantCondition(this.t.media.tenantId, filter.tenant)] : []),
       ...(cursor
         ? [
+            // Implied by the `or`, but a range an index on `created_at` can start from.
+            gte(this.t.media.createdAt, cursor.createdAt),
             or(
               gt(this.t.media.createdAt, cursor.createdAt),
               and(eq(this.t.media.createdAt, cursor.createdAt), gt(this.t.media.id, cursor.id)),

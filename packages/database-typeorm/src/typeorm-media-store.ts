@@ -12,6 +12,7 @@ import type {
 import { MediaTenancyUnavailableError } from '@dudousxd/nestjs-media-core';
 import {
   type DataSource,
+  type EntityManager,
   type FindOptionsWhere,
   IsNull,
   type SelectQueryBuilder,
@@ -22,6 +23,7 @@ import { mediaEntity } from './media.entity';
 
 const TENANT_COLUMN = 'tenant_id';
 const TENANT_INDEX = 'idx_media_tenant';
+const OWNER_INDEX = 'idx_media_owner';
 
 /** Drivers without schemas: a `schema` there fails instead of being ignored. */
 const SQLITE_DRIVERS = new Set([
@@ -63,6 +65,37 @@ async function createMysqlTenantIndex(
   await queryRunner.query(`CREATE INDEX ${quote(TENANT_INDEX)} ON ${table} (${columns})`);
 }
 
+/**
+ * Adds `idx_media_owner` to a table created before the entity declared it: `listByOwner` and
+ * `nextOrder` read the whole table without it. Skipped when any index already starts with its
+ * columns. It only affects speed, so a failure (a role that doesn't own the table, another instance
+ * creating it at the same moment) is logged and never fails the boot.
+ */
+async function healOwnerIndex(
+  queryRunner: ReturnType<DataSource['createQueryRunner']>,
+  dataSource: DataSource,
+  path: string,
+  index: TableIndex | undefined,
+): Promise<void> {
+  if (!index) return;
+  const existing = await queryRunner.getTable(path);
+  const covered = existing?.indices.some(
+    (candidate) =>
+      candidate.name === OWNER_INDEX ||
+      index.columnNames.every((column, position) => candidate.columnNames[position] === column),
+  );
+  if (!existing || covered) return;
+  try {
+    await queryRunner.createIndex(path, index);
+  } catch (error) {
+    dataSource.logger.log(
+      'warn',
+      `[nestjs-media] could not create ${OWNER_INDEX} on ${path}; reads by owner scan the table until it exists. (${(error as Error).message})`,
+      queryRunner,
+    );
+  }
+}
+
 /** Creates `schema` (Postgres) or the database of that name (MySQL) when it is missing. */
 async function createSchema(
   queryRunner: ReturnType<DataSource['createQueryRunner']>,
@@ -100,7 +133,7 @@ export interface EnsureMediaSchemaOptions {
 
 /**
  * Non-destructive schema management (§3.10): create the media table if missing,
- * add any missing columns. Never drops, alters types, or renames. Safe to run at boot.
+ * add any missing columns and the owner index. Never drops, alters types, or renames. Safe to run at boot.
  */
 export async function ensureMediaSchema(
   dataSource: DataSource,
@@ -116,6 +149,7 @@ export async function ensureMediaSchema(
   // MySQL: the tenant index's four varchar(255) columns pass InnoDB's 3072-byte key limit in
   // utf8mb4, and TypeORM can't declare prefix lengths; it is created with 191-character prefixes.
   const mysql = isMysql(dataSource);
+  const ownerIndex = table.indices.find((candidate) => candidate.name === OWNER_INDEX);
   const tenantIndex = table.indices.find((candidate) => candidate.name === TENANT_INDEX);
   if (mysql) table.indices = table.indices.filter((candidate) => candidate !== tenantIndex);
   const queryRunner = dataSource.createQueryRunner();
@@ -132,6 +166,7 @@ export async function ensureMediaSchema(
         await queryRunner.addColumn(path, column);
       }
     }
+    await healOwnerIndex(queryRunner, dataSource, path, ownerIndex);
     if (options.tenancy) {
       const existing = await queryRunner.getTable(path);
       if (!existing?.indices.some((candidate) => candidate.name === TENANT_INDEX)) {
@@ -227,14 +262,14 @@ export class TypeOrmMediaStore implements MediaStore {
     const { tenantId, ...rest } = record;
     // Off: the row and the returned record carry no `tenantId`.
     if (!this.tenancy) {
-      await this.repo.save(rest);
+      await this.write(this.dataSource.manager, rest);
       return rest;
     }
     // `tenant_id` is never written by the entity (see `MediaEntity`), so it is set by a second
     // statement, in the same transaction: the row is never visible, or left, with another tenant.
     const persisted = { ...rest, tenantId: tenantId ?? null };
     await this.dataSource.transaction(async (manager) => {
-      await manager.getRepository(this.entity).save(rest);
+      await this.write(manager, rest);
       const driver = this.dataSource.driver;
       // `"schema"."media"` with a schema: each part quoted on its own.
       const table = this.dataSource
@@ -249,6 +284,35 @@ export class TypeOrmMediaStore implements MediaStore {
       await manager.query(sql, parameters);
     });
     return persisted;
+  }
+
+  /**
+   * Inserts or updates the row in one statement. TypeORM's own `save()` takes four (`BEGIN`, a
+   * `SELECT` by id, the write, `COMMIT`), and is kept where one can't stand in for it: a driver
+   * without a native upsert, or a subscriber that would see an update reported as an insert.
+   */
+  private async write(manager: EntityManager, row: MediaRecord): Promise<void> {
+    const repo = manager.getRepository(this.entity);
+    if (this.canUpsert()) {
+      await repo.upsert(row as Parameters<typeof repo.upsert>[0], ['id']);
+    } else {
+      await repo.save(row);
+    }
+  }
+
+  private canUpsert(): boolean {
+    const { driver, subscribers } = this.dataSource;
+    // Absent on older 0.3 releases.
+    const upserts: readonly string[] | undefined = driver.supportedUpsertTypes;
+    const native = upserts?.some(
+      (type) => type === 'on-conflict-do-update' || type === 'on-duplicate-key-update',
+    );
+    if (!native) return false;
+    const { target } = this.dataSource.getMetadata(this.entity);
+    return !subscribers.some((subscriber) => {
+      const listensTo = subscriber.listenTo?.();
+      return !listensTo || listensTo === Object || listensTo === target;
+    });
   }
 
   async find(id: string): Promise<MediaRecord | null> {
@@ -369,7 +433,8 @@ export class TypeOrmMediaStore implements MediaStore {
     const decodedCursor = page.cursor !== undefined ? this.decodeCursor(page.cursor) : null;
     if (decodedCursor) {
       qb.andWhere(
-        '(m.createdAt > :cursorCreatedAt OR (m.createdAt = :cursorCreatedAt AND m.id > :cursorId))',
+        // The first condition is implied, but it is a range an index on `createdAt` can start from.
+        'm.createdAt >= :cursorCreatedAt AND (m.createdAt > :cursorCreatedAt OR (m.createdAt = :cursorCreatedAt AND m.id > :cursorId))',
         { cursorCreatedAt: decodedCursor.createdAt, cursorId: decodedCursor.id },
       );
     }
