@@ -28,7 +28,7 @@
     "@biomejs/biome": "2.6.12",
     "@changesets/changelog-github": "2.0.1",
     "@changesets/cli": "3.2.0",
-    "@swc/core": "1.16.31",
+    "@swc/core": "1.16.32",
     "@types/node": "26.6.12",
     "publint": "0.3.25",
     "reflect-metadata": "0.2.2",
