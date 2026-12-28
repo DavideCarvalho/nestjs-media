@@ -89,7 +89,7 @@
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "cmdk": "1.1.1",
-    "dompurify": "3.5.1",
+    "dompurify": "3.5.2",
     "fflate": "0.8.4",
     "happy-dom": "21.0.4",
     "hyparquet": "1.35.1",
