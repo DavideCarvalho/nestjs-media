@@ -92,7 +92,7 @@
     "dompurify": "3.5.2",
     "fflate": "0.8.4",
     "happy-dom": "21.0.4",
-    "hyparquet": "1.35.1",
+    "hyparquet": "1.35.3",
     "hyparquet-compressors": "1.1.5",
     "jsdom": "31.3.0",
     "marked": "18.4.2",
