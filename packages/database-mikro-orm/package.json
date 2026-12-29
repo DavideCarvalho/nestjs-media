@@ -51,9 +51,9 @@
     "@dudousxd/nestjs-media-core": "workspace:*",
     "@dudousxd/nestjs-media-testing": "workspace:*",
     "@mikro-orm/core": "^7.2.14",
-    "@mikro-orm/mysql": "7.2.14",
-    "@mikro-orm/postgresql": "7.2.14",
-    "@mikro-orm/sqlite": "7.2.14",
+    "@mikro-orm/mysql": "7.2.16",
+    "@mikro-orm/postgresql": "7.2.16",
+    "@mikro-orm/sqlite": "7.2.16",
     "testcontainers": "12.2.3",
     "tsup": "9.0.0",
     "typescript": "7.0.2"
