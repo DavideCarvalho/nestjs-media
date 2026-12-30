@@ -68,7 +68,7 @@
     "pg": "8.23.1",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2",
-    "testcontainers": "12.2.3",
+    "testcontainers": "12.2.4",
     "tsup": "9.0.0",
     "typeorm": "^1.1.4",
     "typescript": "7.0.2"
