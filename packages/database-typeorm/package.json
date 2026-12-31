@@ -71,7 +71,7 @@
     "testcontainers": "12.2.4",
     "tsup": "9.0.0",
     "typeorm": "^1.1.4",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   },
   "peerDependenciesMeta": {
     "@nestjs/typeorm": {
