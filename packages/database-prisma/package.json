@@ -50,7 +50,7 @@
     "@dudousxd/nestjs-media-testing": "workspace:*",
     "@prisma/client": "7.10.1",
     "@testcontainers/postgresql": "12.2.4",
-    "prisma": "7.10.1",
+    "prisma": "8.0.1",
     "tsup": "9.0.0",
     "typescript": "7.1.2"
   },
