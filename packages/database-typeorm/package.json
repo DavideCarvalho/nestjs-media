@@ -60,8 +60,8 @@
   "devDependencies": {
     "@dudousxd/nestjs-media-core": "workspace:*",
     "@dudousxd/nestjs-media-testing": "workspace:*",
-    "@nestjs/common": "12.7.1",
-    "@nestjs/core": "12.7.1",
+    "@nestjs/common": "12.7.6",
+    "@nestjs/core": "12.7.6",
     "@nestjs/typeorm": "^12.0.3",
     "better-sqlite3": "13.2.0",
     "mysql2": "3.27.0",
