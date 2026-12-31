@@ -65,7 +65,7 @@
     }
   },
   "devDependencies": {
-    "@base-ui/react": "1.9.0",
+    "@base-ui/react": "1.10.0",
     "@dudousxd/nestjs-media-core": "workspace:*",
     "@dudousxd/nestjs-media-testing": "workspace:*",
     "@fontsource/jetbrains-mono": "5.3.1",
