@@ -48,17 +48,17 @@
     "@nestjs/storage": ">=0.0.5 <2.0.0"
   },
   "devDependencies": {
-    "@dudousxd/nestjs-diagnostics": "^0.13.0",
+    "@dudousxd/nestjs-diagnostics": "^1.0.1",
     "@dudousxd/nestjs-media-core": "workspace:*",
     "@dudousxd/nestjs-media-testing": "workspace:*",
-    "@dudousxd/nestjs-telescope": "^5.16.1",
-    "@nestjs/common": "12.7.1",
-    "@nestjs/core": "12.7.1",
+    "@dudousxd/nestjs-telescope": "^5.16.3",
+    "@nestjs/common": "12.8.0",
+    "@nestjs/core": "12.8.0",
     "@nestjs/storage": "^1.0.0",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2",
     "tsup": "9.0.0",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   },
   "engines": {
     "node": ">=24"
